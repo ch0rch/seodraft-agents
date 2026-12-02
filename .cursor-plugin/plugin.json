@@ -2,7 +2,7 @@
   "name": "seodraft",
   "displayName": "seodraft",
   "version": "1.0.0",
-  "description": "Connect Cursor to seodraft, the SEO agent that writes without AI slop: topics with measured search volume, SERP briefs, evidence-based drafts, quality checks, and delivery of approved posts as Markdown, HTML, or git drafts.",
+  "description": "Connect Cursor to seodraft, the SEO agent that writes without AI slop. Adds the MCP server, a getting-started skill that points at the official skills on seodraft.app/skills, and an editorial rule.",
   "author": {
     "name": "Chorch"
   },

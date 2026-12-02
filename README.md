@@ -8,13 +8,13 @@ Ready-made agent templates and plugins that connect to [seodraft](https://seodra
 
 [seodraft](https://seodraft.app) is an SEO agent delivered as a remote MCP server at `https://seodraft.app/mcp`. You connect it to the AI you already use (Claude, ChatGPT, Cursor, Grok Bot, or any MCP client) and it runs a full blog workflow:
 
-- **Topics with measured search volume**, pulled from your own [DataForSEO](https://seodraft.app/features/dataforseo) account, not guessed.
+- **Topics with measured search volume**, from search data included in your plan, not guessed. Connecting your own [DataForSEO](https://seodraft.app/features/dataforseo) account is optional.
 - **SERP briefs** that summarize intent and what the current top results cover before anything gets written. See [content briefs](https://seodraft.app/features/content-brief).
 - **Drafts from evidence you supply.** The agent cites facts you accepted, or the draft doesn't pass. See [E-E-A-T evidence](https://seodraft.app/features/eeat-evidence).
-- **Quality checks against AI slop:** no filler, correct keyword placement, and no [keyword cannibalization](https://seodraft.app/features/keyword-cannibalization) with your existing posts.
-- **Delivery of approved drafts only**, as Markdown, HTML, or a git draft in your repository. There is no publish tool.
+- **Rules against AI slop:** no filler, correct keyword placement, and no [keyword cannibalization](https://seodraft.app/features/keyword-cannibalization) with your existing posts.
+- **Publication as your workspace policy allows**, to git or Sanity, or an export of Markdown or HTML.
 
-The server has 37 tools and uses OAuth (Clerk) with dynamic client registration and PKCE, so there's no API key or client ID to paste. Details: [seodraft MCP server](https://seodraft.app/features/mcp-server).
+The MCP server has 15 tools and uses OAuth (Clerk) with dynamic client registration and PKCE, so connecting does not ask you to paste an API key. GEO runs, usage, and webhooks are HTTP API calls and need an API key you create. Details: [seodraft MCP server](https://seodraft.app/features/mcp-server).
 
 ### Why "without AI slop"?
 
@@ -24,15 +24,15 @@ Most AI-written posts read the same: a generic intro, padded paragraphs, invente
 
 | Path | What it is |
 | --- | --- |
-| [`.cursor-plugin/`](.cursor-plugin), [`mcp.json`](mcp.json), [`skills/`](skills), [`rules/`](rules) | A Cursor plugin: the seodraft MCP server plus two skills and an editorial rule |
+| [`.cursor-plugin/`](.cursor-plugin), [`mcp.json`](mcp.json), [`skills/`](skills), [`rules/`](rules) | A Cursor plugin: the seodraft MCP server, a getting-started skill that points at the official skills, and an editorial rule |
 | [`eve/`](eve) | An [eve](https://eve.dev) agent template (Vercel's agent framework) with a Deploy button |
-| [`grok-bot/`](grok-bot) | A link to the ready-made Grok Bot template |
+| [`grok-bot/`](grok-bot) | The seodraft Newsroom template for Grok Bot, plus the playbook and profile it was published from |
 
 This repository contains only configuration, prompts, and docs. seodraft itself is a hosted, closed-source service.
 
 ## Connect seodraft
 
-You need a seodraft account first. The 7-day trial at [seodraft.app](https://seodraft.app) needs no card.
+You need a seodraft account first. The 7-day trial at [seodraft.app](https://seodraft.app) needs a card, nothing charged if you cancel within the trial. Leave the card at [seodraft.app/billing](https://seodraft.app/billing).
 
 The server URL is the same everywhere:
 
@@ -77,11 +77,11 @@ To get the skills and the editorial rule too, install this repository as a Curso
 
 ### Grok Bot
 
-Start from the ready-made template: https://x.ai/bot/OkT4Dbjy4xVf7oVBCr8hL. It includes the content desk skills and walks you through connecting seodraft. More in [`grok-bot/`](grok-bot).
+Start from the seodraft Newsroom template: https://x.ai/bot/Myl1xWmL1P20IcicRkCzt. It already knows the routine and downloads the 7 official skills from https://seodraft.app/skills. The template does not carry the MCP connection, so the first conversation adds `https://seodraft.app/mcp` and runs the OAuth sign-in. More in [`grok-bot/`](grok-bot).
 
 ### eve (Vercel)
 
-The [`eve/`](eve) folder is a complete eve agent with a user-scoped OAuth connection to seodraft through Vercel Connect, the content desk skills, and human approval required before delivery. See [`eve/README.md`](eve/README.md) for setup and the Deploy button.
+The [`eve/`](eve) folder is a complete eve agent with a user-scoped OAuth connection to seodraft through Vercel Connect. `publish_post` and `archive` pause for your approval, and the workspace policy applies as well. See [`eve/README.md`](eve/README.md) for setup and the Deploy button.
 
 ### Other MCP clients
 
@@ -107,14 +107,16 @@ seodraft is also listed in the official MCP registry as `app.seodraft/seodraft` 
 
 ## Skills
 
-The skills in [`skills/`](skills) follow the Agent Skills `SKILL.md` format, so they work in Cursor, eve, Grok Bot, and other clients that load skills:
+The skills in [`skills/`](skills) follow the Agent Skills `SKILL.md` format, so they work in Cursor, eve, and other clients that load skills. They do not copy seodraft's procedure. The seven official skills are downloaded at runtime from [seodraft.app/skills](https://seodraft.app/skills) and re-fetched when `get_context` reports a new `skills.hash`.
 
-- [`getting-started-seodraft`](skills/getting-started-seodraft/SKILL.md): connect seodraft and set up the site profile, one question at a time.
-- [`seodraft-content-desk`](skills/seodraft-content-desk/SKILL.md): profile → topics → research → evidence → draft → the rules → review → delivery, with explicit approval before anything is delivered.
+- [`getting-started-seodraft`](skills/getting-started-seodraft/SKILL.md): read [seodraft.app/start](https://seodraft.app/start) and install those official skills.
+- [`seodraft-content-desk`](skills/seodraft-content-desk/SKILL.md): a retired 1.x pointer, kept so a client that still loads it is sent to the official skills.
+
+The Grok Bot template carries its own playbook, [`seodraft-newsroom`](grok-bot/newsroom-skill/SKILL.md), plus the same runtime skills.
 
 ## Pricing
 
-seodraft costs **$9/month flat for one workspace (one site) with up to 3 people**, and extra workspaces are $5/month each, after a **7-day free trial with no card**. The writing runs on the AI subscription you already pay for. The only other cost is your own DataForSEO usage, and seodraft shows the estimated cost before each paid call. See [pricing](https://seodraft.app/pricing).
+seodraft has three monthly plans. **Emprendedor is $10** (1 site, 1 person, $5 of data), **Freelance is $29** (3 sites, 5 people, $15 of data), and **Pro is $79** (8 sites, 10 people, $40 of data). A 7-day trial needs a card; nothing is charged if you cancel within the trial. The writing runs on the AI subscription you already pay for. Search data is included each month, and connecting your own DataForSEO account is optional. See [pricing](https://seodraft.app/pricing).
 
 ## License
 

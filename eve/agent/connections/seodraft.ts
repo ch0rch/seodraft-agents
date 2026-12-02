@@ -13,19 +13,12 @@ import { defineMcpClientConnection } from "eve/connections";
 const seodraftConnector = process.env.SEODRAFT_CONNECTOR ?? "seodraft.app/seodraft";
 
 /**
- * seodraft tools that change state the owner cares about. They pause for a
- * human decision before they run. Matched as substrings because eve passes the
- * qualified name (`seodraft__<tool>`). Tool names can change on the server; the
- * agent discovers the live list through `connection_search`.
+ * seodraft tools that publish or remove a post. They pause for a human
+ * decision before they run. Matched as substrings because eve passes the
+ * qualified name (`seodraft__<tool>`). The 2.0 MCP names are `publish_post`
+ * and `archive`. The workspace policy still applies on top of this pause.
  */
-const APPROVAL_REQUIRED_TOOLS = [
-  "deliver_draft",
-  "approve_post",
-  "approve_profile",
-  "archive_post",
-  "archive_topic",
-  "merge_topics",
-];
+const APPROVAL_REQUIRED_TOOLS = ["publish_post", "archive"];
 
 /**
  * seodraft (https://seodraft.app): an SEO agent exposed as a remote MCP server.
@@ -38,10 +31,10 @@ const APPROVAL_REQUIRED_TOOLS = [
 export default defineMcpClientConnection({
   url: "https://seodraft.app/mcp",
   description:
-    "seodraft SEO content desk: read and update the site profile, propose and plan " +
-    "blog topics with measured search volume, research SERP briefs, store evidence, " +
-    "write and update drafts, run the rules check (filler, keyword placement, " +
-    "cannibalization), manage the content calendar, and deliver approved drafts.",
+    "seodraft SEO desk: 15 MCP tools for workspaces, context, attention, the pipeline, " +
+    "posts, audits, the content map, research, and topics. publish_post and archive " +
+    "pause for approval here; the workspace policy also applies. GEO runs, usage, and " +
+    "webhooks are HTTP API calls and are not on this connection.",
   auth: connect(seodraftConnector),
   approval: ({ toolName }) =>
     APPROVAL_REQUIRED_TOOLS.some((tool) => toolName.includes(tool))
