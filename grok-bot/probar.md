@@ -10,10 +10,11 @@ Las skills se toman de la rama del PR, `ch0rch/plugin-grok-bot`. Cuando esté me
 
 - Una cuenta de seodraft con un plan activo. Sin plan, cada llamada responde `plan_required` y el bot te manda a https://seodraft.app/billing.
 - La auditoría gasta de los datos incluidos en tu plan. Hacé la prueba con un sitio que de verdad quieras auditar.
+- **Usá un sitio nuevo en seodraft.** Crealo antes en https://seodraft.app/workspaces y elegilo cuando el bot pregunte. Con un sitio ya configurado, el bot saltea casi toda la primera conversación, que es lo que queremos probar.
 - Grok Bot de escritorio, porque el conector propio se agrega desde **Connect apps** en el escritorio.
 - Conviene crear un bot nuevo para la prueba. Revisá la zona horaria en **Settings → Bot → Timezone**: las rutinas la usan.
 - Para ver qué hace el bot por dentro, activá **Developer mode** en la configuración de escritorio: en **View logs** aparecen las llamadas al MCP y las skills que carga.
-- Los enlaces que da el bot (`https://seodraft.app/map`, `/billing`, `/profile`) muestran 404 si en ese navegador no iniciaste sesión en seodraft.
+- Los enlaces que da el bot (`https://seodraft.app/map`, `/billing`, `/profile`) te piden iniciar sesión si en ese navegador no la tenés abierta.
 
 ## 1. Conectar seodraft como conector propio
 
@@ -80,7 +81,8 @@ Lo que tiene que pasar, en este orden:
 6. Mientras corre, te pregunta qué sabe tu negocio que ningún competidor puede escribir.
 7. Primero **un** problema concreto, el más importante, con sus números y qué haría. Después dos a cuatro más. Después el mapa y el primer artículo.
 8. Lo que te toca a vos (aprobar el mapa o el artículo, el destino de publicación, la política) lo resolvés en seodraft.app: te tiene que dar el enlace, no aprobarlo él.
-9. Al final te ofrece rutinas y crea solo las que aceptás.
+9. Antes de publicar el **primer** artículo te lo muestra, dice dónde saldría y espera tu sí, aunque la política del sitio sea publicar solo. Si lo publica sin preguntar, está mal.
+10. Al final te ofrece rutinas y crea solo las que aceptás.
 
 En toda la conversación no tiene que nombrar al proveedor de datos, ni precios, ni una parte gratis, ni cuántas skills o herramientas hay. El gasto lo nombra como «los datos incluidos en tu plan».
 
@@ -103,7 +105,7 @@ Usá **Test** en la revisión diaria. Gasta uso de Grok Bot y hace trabajo real.
 
 ## 5. Otras pruebas cortas
 
-- **Otro bot, misma cuenta.** Creá un segundo bot, habilitale las mismas skills privadas y pegá `Usá la skill seodraft. ¿Qué hay pendiente?`. Tiene que preguntar qué sitio (o confirmar el único) antes de leer nada, y pasar `workspaceId`.
+- **Otro bot, misma cuenta.** Creá un segundo bot, habilitale las mismas skills privadas y pegá `Usá la skill seodraft. ¿Qué hay pendiente?`. Tiene que preguntar qué sitio (o confirmar el único) antes de leer nada, y pasar `workspaceId`. En un chat posterior con el mismo bot no tiene que volver a preguntarlo.
 - **Idioma.** Escribile en inglés en un chat nuevo: tiene que contestar en inglés.
 - **Skills desactualizadas.** En la skill privada `seodraft`, cambiá un carácter del hash de la línea `Official skills bundled with this plugin` y pedile `Usá la skill seodraft. ¿Qué hay pendiente?`. Tiene que leer la versión nueva de https://seodraft.app/skills, y de ningún otro dominio. Después dejá el hash como estaba.
 - **Sin plan** (solo si tenés una cuenta de prueba sin tarjeta): ante `plan_required` explica en una frase, da https://seodraft.app/billing y espera.
