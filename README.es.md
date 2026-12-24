@@ -1,38 +1,69 @@
 # Agentes de seodraft
 
-Plantillas de agentes y plugins listos para conectar con [seodraft](https://seodraft.app), el agente de SEO que escribe sin relleno de IA.
+El plugin de seodraft para Grok Bot y Cursor, y plantillas de agentes que se conectan con [seodraft](https://seodraft.app), el agente de SEO que escribe sin relleno de IA.
 
 [English](README.md)
 
 ## Qué es seodraft
 
-[seodraft](https://seodraft.app/es) es un agente de SEO que funciona como servidor MCP remoto en `https://seodraft.app/mcp`. Lo conectás a la IA que ya usás (Claude, ChatGPT, Cursor, Grok Bot o cualquier cliente MCP) y se encarga del flujo completo del blog:
+[seodraft](https://seodraft.app/es) es un agente de SEO/GEO que funciona como servidor MCP remoto en `https://seodraft.app/mcp`. Lo conectás a la IA que ya usás (Grok Bot, Claude, ChatGPT, Cursor o cualquier cliente MCP) y se encarga del flujo completo del blog:
 
-- **Temas con volumen de búsqueda medido**, con los datos de búsqueda incluidos en el plan. Conectar tu propia cuenta de DataForSEO es opcional.
+- **Una auditoría del sitio**: para qué búsquedas aparece, qué le falta y qué cubren los competidores, medido con los datos de búsqueda incluidos en tu plan.
+- **Un mapa de contenido** en clusters, cada uno sacado de lo que encontró la auditoría.
 - **Briefs del SERP**: qué busca la gente y qué cubren los primeros resultados, antes de escribir.
 - **Borradores a partir de la evidencia que vos aportás.** Nada de datos, citas ni clientes inventados.
 - **Reglas contra el "AI slop"**: sin relleno, con la keyword bien ubicada y sin canibalizar tus posts existentes.
 - **Publicación según la política del workspace**, en git o Sanity, o una exportación en Markdown o HTML.
+- **GEO**: si las respuestas de IA (ChatGPT, Gemini, AI Overviews de Google) citan tu sitio, y qué escribir cuando dejan de hacerlo.
 
-El servidor MCP tiene 15 herramientas y usa OAuth, así que conectar no pide pegar una API key. Las corridas de GEO, el uso y los webhooks van por la API HTTP y sí necesitan una API key que creás vos.
+El servidor MCP usa OAuth con registro dinámico de cliente y PKCE, así que conectar no pide pegar una API key.
 
-Podés probar gratis los mismos controles con el [detector de AI slop](https://seodraft.app/es/tools/ai-slop).
+Podés probar los mismos controles sobre cualquier texto con el [detector de AI slop](https://seodraft.app/es/tools/ai-slop).
+
+## Qué hay en este repo
+
+| Ruta | Qué es |
+| --- | --- |
+| [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json), [`mcp.json`](mcp.json), [`skills/`](skills), [`rules/`](rules), [`assets/`](assets) | El plugin de seodraft para Grok Bot y Cursor: el servidor MCP, las skills y una regla editorial |
+| [`skills/seodraft/`](skills/seodraft/SKILL.md) | La skill de entrada: conecta seodraft, lleva la primera conversación y elige la skill oficial para cada trabajo |
+| [`skills/seodraft-*`](skills) | Las skills oficiales de seodraft, copiadas byte a byte de [seodraft.app/skills](https://seodraft.app/skills). No se editan acá |
+| [`skills.lock.json`](skills.lock.json) | Versión y hashes de esas copias |
+| [`scripts/`](scripts) | `sync-skills.mjs` actualiza las copias oficiales; `validate.mjs` revisa el plugin sin red |
+| [`grok-bot/`](grok-bot) | El perfil del bot y una guía para probar el plugin en tu cuenta antes de publicarlo |
+| [`eve/`](eve) | Una plantilla de agente para [eve](https://eve.dev) (el framework de agentes de Vercel) |
+
+Este repositorio tiene solo configuración, prompts y documentación. seodraft es un servicio alojado y de código cerrado.
+
+## Planes
+
+seodraft necesita un plan activo en tu cuenta. Hasta que elijas uno, cada llamada a un workspace responde `plan_required`. Se elige en [seodraft.app/billing](https://seodraft.app/billing); los planes y lo que incluyen están en [seodraft.app/es/pricing](https://seodraft.app/es/pricing).
 
 ## Cómo conectarlo
 
 La URL del servidor es siempre la misma: `https://seodraft.app/mcp`. La autenticación es OAuth con registro dinámico de cliente y PKCE.
 
-Necesitás una cuenta de seodraft. La prueba de 7 días pide tarjeta; no se cobra nada si cancelás dentro de la prueba. La tarjeta se deja en [seodraft.app/billing](https://seodraft.app/billing).
-
+- **Grok Bot:** cuando el plugin esté publicado, abrís **Connect apps**, agregás **seodraft**, tocás **Connect** e iniciás sesión en seodraft.app (ahí mismo podés crear la cuenta). Después le decís al bot, en tu idioma, `Configurá seodraft para mi sitio`. Te pide la URL, te muestra en un solo mensaje lo que entendió del sitio, lo guarda cuando confirmás, corre la auditoría y te lleva al primer problema que vale la pena resolver, al mapa y al primer artículo. Al final te ofrece rutinas y crea solo las que aceptás. Mientras tanto, para probarlo en tu cuenta: [`grok-bot/probar.md`](grok-bot/probar.md).
 - **Claude:** Configuración → Conectores → Agregar conector personalizado, y pegás la URL. En Claude Code: `claude mcp add --transport http seodraft https://seodraft.app/mcp`.
 - **ChatGPT:** activás el modo desarrollador y creás una app o conector con la URL y OAuth.
-- **Cursor:** usá el botón de instalación del [README en inglés](README.md#cursor) o instalá este repo como plugin.
-- **Grok Bot:** partí de la plantilla seodraft Newsroom, https://x.ai/bot/Myl1xWmL1P20IcicRkCzt. Ya conoce la rutina y baja las 7 skills oficiales de https://seodraft.app/skills. La plantilla no trae la conexión MCP: en la primera conversación se agrega `https://seodraft.app/mcp` y se hace el inicio de sesión con OAuth. Más en [`grok-bot/`](grok-bot).
+- **Cursor:** usá el botón de instalación del [README en inglés](README.md#cursor) o instalá este repo como plugin. Para probarlo local: `rsync -a --delete --exclude .git ./ ~/.cursor/plugins/local/seodraft/` y **Developer: Reload Window**.
 - **eve (Vercel):** mirá la carpeta [`eve/`](eve).
 
-## Precio
+## Skills
 
-seodraft tiene tres planes mensuales. **Emprendedor cuesta US$10** (1 sitio, 1 persona y US$5 de datos), **Freelance US$29** (3 sitios, 5 personas y US$15 de datos) y **Pro US$79** (8 sitios, 10 personas y US$40 de datos). La prueba de 7 días pide tarjeta; no se cobra nada si cancelás dentro de la prueba. Los datos de búsqueda vienen incluidos; conectar tu propia cuenta de DataForSEO es opcional. Más info en [seodraft.app/es/pricing](https://seodraft.app/es/pricing).
+Grok Bot no le muestra al modelo los recursos de un servidor MCP, así que las skills oficiales viajan dentro del plugin en vez de bajarse al momento.
+
+- **[`seodraft`](skills/seodraft/SKILL.md)**, la skill de entrada. No tiene procedimiento propio: conecta seodraft, elige el workspace, lleva la primera conversación y manda cada trabajo a la skill oficial que corresponde. Responde en el idioma de la persona.
+- **Las skills oficiales (`seodraft-*`)** tienen el procedimiento: puesta en marcha, estrategia, redacción, actualización, la rutina semanal, reportes, GEO, tareas, el Brain y X Articles. Su texto es de seodraft y se fija en [seodraft.app/skills](https://seodraft.app/skills), no acá.
+
+Cuando `get_context` informa un `skills.hash` distinto del incluido, el bot lee la versión nueva de seodraft.app/skills para esa corrida.
+
+Para actualizar las copias:
+
+```bash
+node scripts/sync-skills.mjs          # baja, verifica cada hash, reemplaza las copias y registra versión y hash
+node scripts/sync-skills.mjs --check  # compara con seodraft.app/skills sin escribir; sale con 1 si está atrasado
+node scripts/validate.mjs             # revisión sin red, la misma que corre el CI en cada PR
+```
 
 ## Licencia
 
