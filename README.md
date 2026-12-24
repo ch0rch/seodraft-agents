@@ -8,7 +8,7 @@ The seodraft plugin for Grok Bot and Cursor, plus agent templates that connect t
 
 [seodraft](https://seodraft.app) is an SEO/GEO agent delivered as a remote MCP server at `https://seodraft.app/mcp`. You connect it to the AI you already use (Grok Bot, Claude, ChatGPT, Cursor, or any MCP client) and it runs a full blog workflow:
 
-- **A site audit** that shows what the site ranks for, what it misses and what competitors cover, measured with the search data included in your plan.
+- **A site audit** that shows what the site ranks for, what it misses and what competitors cover, measured with search data seodraft includes.
 - **A content map** of clusters, each drawn from what the audit found.
 - **SERP briefs** that summarize intent and what the current top results cover before anything gets written. See [content briefs](https://seodraft.app/features/content-brief).
 - **Drafts from evidence you supply.** The agent cites facts you accepted, or the draft doesn't pass. See [E-E-A-T evidence](https://seodraft.app/features/eeat-evidence).
@@ -38,7 +38,7 @@ This repository contains only configuration, prompts, and docs. seodraft itself 
 
 ## Plans
 
-seodraft needs an active plan on your account. Until you choose one, every workspace call answers `plan_required`. Choose it at [seodraft.app/billing](https://seodraft.app/billing); plans and what they include are at [seodraft.app/pricing](https://seodraft.app/pricing).
+A new account starts free, with no card: the site audit (without AI answers), the content map and one article. Publishing, exporting, webhooks, AI visibility and a second article need a plan; until then they answer `plan_required`. Choose one at [seodraft.app/billing](https://seodraft.app/billing); plans and what they include are at [seodraft.app/pricing](https://seodraft.app/pricing).
 
 ## Connect seodraft
 

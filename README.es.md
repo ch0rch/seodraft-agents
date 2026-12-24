@@ -8,7 +8,7 @@ El plugin de seodraft para Grok Bot y Cursor, y plantillas de agentes que se con
 
 [seodraft](https://seodraft.app/es) es un agente de SEO/GEO que funciona como servidor MCP remoto en `https://seodraft.app/mcp`. Lo conectás a la IA que ya usás (Grok Bot, Claude, ChatGPT, Cursor o cualquier cliente MCP) y se encarga del flujo completo del blog:
 
-- **Una auditoría del sitio**: para qué búsquedas aparece, qué le falta y qué cubren los competidores, medido con los datos de búsqueda incluidos en tu plan.
+- **Una auditoría del sitio**: para qué búsquedas aparece, qué le falta y qué cubren los competidores, medido con datos de búsqueda que seodraft incluye.
 - **Un mapa de contenido** en clusters, cada uno sacado de lo que encontró la auditoría.
 - **Briefs del SERP**: qué busca la gente y qué cubren los primeros resultados, antes de escribir.
 - **Borradores a partir de la evidencia que vos aportás.** Nada de datos, citas ni clientes inventados.
@@ -36,7 +36,7 @@ Este repositorio tiene solo configuración, prompts y documentación. seodraft e
 
 ## Planes
 
-seodraft necesita un plan activo en tu cuenta. Hasta que elijas uno, cada llamada a un workspace responde `plan_required`. Se elige en [seodraft.app/billing](https://seodraft.app/billing); los planes y lo que incluyen están en [seodraft.app/es/pricing](https://seodraft.app/es/pricing).
+Una cuenta nueva empieza gratis y sin tarjeta: la auditoría del sitio (sin respuestas de IA), el mapa de contenido y un artículo. Publicar, exportar, los webhooks, la visibilidad en IA y un segundo artículo necesitan un plan; hasta entonces responden `plan_required`. Se elige en [seodraft.app/billing](https://seodraft.app/billing); los planes y lo que incluyen están en [seodraft.app/es/pricing](https://seodraft.app/es/pricing).
 
 ## Cómo conectarlo
 

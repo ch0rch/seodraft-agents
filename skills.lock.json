@@ -1,7 +1,7 @@
 {
   "source": "https://seodraft.app/skills",
   "version": "2.5.0",
-  "hash": "3abbba218b6141c5da5730ced07dd9ef8f93b23b005976e8acf6d9673a2d13af",
+  "hash": "5836d5a18eed004a17d64fc12b1354aa33cb675f54a5e89bd5df7112b44634d0",
   "skills": [
     {
       "name": "seodraft-brain",
@@ -41,9 +41,9 @@
     },
     {
       "name": "seodraft-setup",
-      "hash": "d60872550e7a429793b38cd9f0e1da6aa2825073cef9a5228d72a9c0a353f581",
+      "hash": "91611c3ac6b2c21b32a8a70d4c113edce8c2b40889d64fc71d09c6af1549ac69",
       "files": {
-        "SKILL.md": "3070dc97eee222d8c068cd4974f6a445a9ed3f9d8130caa76253ba7ee5413297"
+        "SKILL.md": "d244a470b83674fcd7124ea0c16e3fcf3627824a4c26a6f06e7d729a03449d4a"
       }
     },
     {
@@ -62,9 +62,9 @@
     },
     {
       "name": "seodraft-write",
-      "hash": "b2f5771fd23f5bb263eda0999c625b006fe570c256d32eab72d5772d4d67fce5",
+      "hash": "0298ce30b2b8c82bfb0548b1b6943877a0c9f85e5e20309de5b786f1a7ea1a64",
       "files": {
-        "SKILL.md": "3291fefce394b9205ce0bda9eb01849fddd7a71d01edfc17b3182dd2a238a876",
+        "SKILL.md": "7f6a909243896537622240c3ff531be2fbb83ef5319ce61ca370eec720a00d08",
         "standard.md": "b845e2f605966d2acc3aa2366a7c2ba6de24796144a99324482811be80da68e4",
         "templates.md": "f528814bedbc7b97a7f982f69bc2aee0402ca7bf2a29e5ca94140ca2725e9b85"
       }

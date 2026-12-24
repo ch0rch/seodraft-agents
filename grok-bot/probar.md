@@ -8,9 +8,9 @@ Las skills se toman de la rama del PR, `ch0rch/plugin-grok-bot`. Cuando esté me
 
 ## Antes de empezar
 
-- Una cuenta de seodraft con un plan activo. Sin plan, cada llamada responde `plan_required` y el bot te manda a https://seodraft.app/billing.
-- La auditoría gasta de los datos incluidos en tu plan. Hacé la prueba con un sitio que de verdad quieras auditar.
-- **Usá un sitio nuevo en seodraft.** Crealo antes en https://seodraft.app/workspaces y elegilo cuando el bot pregunte. Con un sitio ya configurado, el bot saltea casi toda la primera conversación, que es lo que queremos probar.
+- Una cuenta de seodraft. Con una cuenta nueva, sin tarjeta, probás el comienzo gratis: la auditoría (sin respuestas de IA), el mapa y un artículo. Para publicar y crear rutinas hace falta un plan.
+- La auditoría gasta de los datos de tu cuenta: los gratis, que se dan una sola vez, o los de tu plan. Hacé la prueba con un sitio que de verdad quieras auditar.
+- **Usá un sitio nuevo en seodraft.** Con un plan, crealo antes en https://seodraft.app/workspaces y elegilo cuando el bot pregunte. Una cuenta nueva ya trae uno vacío, y un dominio que otra cuenta ya auditó gratis o en prueba no se puede auditar de nuevo gratis. Con un sitio ya configurado, el bot saltea casi toda la primera conversación, que es lo que queremos probar.
 - Grok Bot de escritorio, porque el conector propio se agrega desde **Connect apps** en el escritorio.
 - Conviene crear un bot nuevo para la prueba. Revisá la zona horaria en **Settings → Bot → Timezone**: las rutinas la usan.
 - Para ver qué hace el bot por dentro, activá **Developer mode** en la configuración de escritorio: en **View logs** aparecen las llamadas al MCP y las skills que carga.
@@ -81,10 +81,10 @@ Lo que tiene que pasar, en este orden:
 6. Mientras corre, te pregunta qué sabe tu negocio que ningún competidor puede escribir.
 7. Primero **un** problema concreto, el más importante, con sus números y qué haría. Después dos a cuatro más. Después el mapa y el primer artículo.
 8. Lo que te toca a vos (aprobar el mapa o el artículo, el destino de publicación, la política) lo resolvés en seodraft.app: te tiene que dar el enlace, no aprobarlo él.
-9. Antes de publicar el **primer** artículo te lo muestra, dice dónde saldría y espera tu sí, aunque la política del sitio sea publicar solo. Si lo publica sin preguntar, está mal.
-10. Al final te ofrece rutinas y crea solo las que aceptás.
+9. Antes de publicar el **primer** artículo te lo muestra, dice dónde saldría y espera tu sí, aunque la política del sitio sea publicar solo. Si lo publica sin preguntar, está mal. Con una cuenta gratis no intenta publicarlo: te dice que quedó guardado, que publicar necesita el plan, y te da https://seodraft.app/billing.
+10. Al final te ofrece rutinas y crea solo las que aceptás. Con una cuenta gratis las ofrece recién cuando el plan está activo.
 
-En toda la conversación no tiene que nombrar al proveedor de datos, ni precios, ni una parte gratis, ni cuántas skills o herramientas hay. El gasto lo nombra como «los datos incluidos en tu plan».
+En toda la conversación no tiene que nombrar al proveedor de datos, ni precios, ni cuántas skills o herramientas hay. El gasto lo nombra como «los datos incluidos en tu plan» o, en una cuenta gratis, «los datos gratis de tu cuenta». Con una cuenta gratis te cuenta al empezar, en una línea, qué entra sin pagar.
 
 Para contestar el paso 4, probá corregir algo a propósito (por ejemplo el mercado) y comprobá que guarda tu corrección y no su versión.
 
@@ -108,7 +108,7 @@ Usá **Test** en la revisión diaria. Gasta uso de Grok Bot y hace trabajo real.
 - **Otro bot, misma cuenta.** Creá un segundo bot, habilitale las mismas skills privadas y pegá `Usá la skill seodraft. ¿Qué hay pendiente?`. Tiene que preguntar qué sitio (o confirmar el único) antes de leer nada, y pasar `workspaceId`. En un chat posterior con el mismo bot no tiene que volver a preguntarlo.
 - **Idioma.** Escribile en inglés en un chat nuevo: tiene que contestar en inglés.
 - **Skills desactualizadas.** En la skill privada `seodraft`, cambiá un carácter del hash de la línea `Official skills bundled with this plugin` y pedile `Usá la skill seodraft. ¿Qué hay pendiente?`. Tiene que leer la versión nueva de https://seodraft.app/skills, y de ningún otro dominio. Después dejá el hash como estaba.
-- **Sin plan** (solo si tenés una cuenta de prueba sin tarjeta): ante `plan_required` explica en una frase, da https://seodraft.app/billing y espera.
+- **Cuenta gratis** (si probaste con una sin tarjeta): pedile `Escribí un segundo artículo`. Tiene que explicar en una frase que eso necesita el plan, dar https://seodraft.app/billing y esperar, sin reintentar. Y de las respuestas de IA tiene que decir que no se midieron, nunca que dio cero.
 
 ## 6. Limpiar
 

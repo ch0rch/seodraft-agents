@@ -164,6 +164,8 @@ Advisories never block: report them. Three of them come from a classifier that r
 - `awaiting_review`: the policy held it, and a person approves it in seodraft.
 - `ready_to_export`: approved, and the workspace has no destination. The person exports it.
 
+**The free start.** On an account on the free start (`get_context` answers `free`), `publish_post` in any mode, `save_x_draft` and, over the API or CLI, `export_post` answer `plan_required` with `details.reason: "free"`, and so does a body in a second article: `free.articlePostId` names the one article the account may write, check and rewrite. Do not retry and do not write another. Tell the person in one sentence that the article passed the rules and is kept as it is, and give them https://seodraft.app/billing to activate the plan; over MCP the answer carries no link, so it comes from here. Carry on when they say it is done.
+
 An answer of `provider_unavailable` means the destination refused the delivery: the approval stays and the feed shows `delivery_failed`, handled as above. `mode: "external"` with `url` records an article the person already published by hand. When `delivery` carries `pendingImageSlots`, name the images the person still has to upload in the CMS.
 
 Then report: title, word count, template, the evidence used, internal links, citations, pending image slots, the `degradations` a Sanity receipt carries, advisories, and where the article landed.

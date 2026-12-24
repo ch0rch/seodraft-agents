@@ -72,9 +72,10 @@ Leave `measure` off. Measuring is paid, and the audit measures the bank anyway.
 
 Once the phrases are stored, call `run_audit` for the main market. Start it after the phrases on purpose: the audit measures in that language, against those competitors and from those phrases, and each measurement runs once.
 
-- The answer carries `estimate` and `spend`. Tell the person in one sentence who pays: `fundedBy: "platform"` means seodraft's included budget, `"byo"` means their own DataForSEO account. Pass `maxUsd` when the person set a ceiling.
+- The answer carries `estimate` and `spend`. Tell the person in one sentence who pays: `fundedBy: "platform"` means seodraft's included data (on the free start, the data it gives once, which `get_context` shows in `free.dataLeftUsd`), `"byo"` means their own DataForSEO account. Pass `maxUsd` when the person set a ceiling.
+- On the free start the audit leaves AI answers out: `get_map` lists `mentions` in `audit.notMeasured`. Say that part was not measured, never that it found nothing.
 - `policy_review_required` is a refusal and queues nothing: the policy holds paid calls of that size. Tell the person to start the audit in seodraft or to raise the spend review threshold, and carry on with the interview. Once it runs, `run_audit` answers `alreadyRunning` with the audit in progress.
-- `budget_exceeded` or `plan_required`: tell the person what the error says and go to "Without an audit".
+- `budget_exceeded`, `plan_required` (a domain another account already audited on a free start) or `provider_unavailable` (seodraft's data cannot be read right now, for example at its 24-hour limit): tell the person what the error says and go to "Without an audit".
 - `alreadyRunning: true` hands you the audit in progress. Follow that one.
 
 ## 5. While the audit runs
