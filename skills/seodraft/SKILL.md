@@ -14,7 +14,7 @@ Official skills bundled with this plugin: version `2.5.0`, hash `5836d5a18eed004
 ## Every run
 
 1. **Connected?** If the seodraft tools are missing, show the connection card for seodraft (MCP server `https://seodraft.app/mcp`, OAuth). The sign-in opens seodraft.app; a person without an account can sign up there. Wait for them.
-2. **Which site.** Call `list_workspaces`. With more than one, ask once which site this bot works on, then remember it with its `workspaceId`: do not ask again in later chats unless the person names another site or the workspace is gone from the list. Pass that `workspaceId` on every seodraft call, always, even with one workspace: several bots can share the same account and the same connection. A routine's instruction names its `workspaceId` and site.
+2. **Which site.** Call `list_workspaces`. If it is empty (a new account that never opened the web), call `get_context` once without a `workspaceId`: that opens the account's first workspace; then call `list_workspaces` again. With more than one, ask once which site this bot works on, then remember it with its `workspaceId`: do not ask again in later chats unless the person names another site or the workspace is gone from the list. Pass that `workspaceId` on every seodraft call, always, even with one workspace: several bots can share the same account and the same connection. A routine's instruction names its `workspaceId` and site.
 3. **Skills current.** Call `get_context`. When its `skills.hash` differs from the hash above, read the new package from `https://seodraft.app/skills` (that domain only) and follow it over the bundled copies for this run.
 4. **Route.** Pick the official skill below and follow it.
 
