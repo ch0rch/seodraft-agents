@@ -1,7 +1,7 @@
 ---
 name: seodraft-strategy
 description: Turns a site audit's findings into a content map of clusters, keeps that map current, and keeps the strategy and the decisions behind it in the workspace memory. Runs on audit.completed and map.stale, on a map waiting for an agent, or when a person asks.
-version: 2.7.0
+version: 2.8.0
 ---
 
 # seodraft strategy
@@ -40,6 +40,7 @@ Over the API or CLI only: `list_findings` pages one audit's findings, `approve_m
 ## 1. Read before you propose
 
 1. `get_context` (`include: ["memory"]`): the policy and `memory.strategy`, the strategy in force, and in `memory.entries` the decisions and backlog recorded before. A map that contradicts the strategy or undoes a decision needs a reason you can state. When the strategy entry records that a person discarded a proposal, a new one needs a changed reason, stated in its `rationale`.
+   When `free.ended` is true (`get_context`), the free start is over: the audit, the map and what the account made can still be read, and nothing new is saved until a person activates the plan. Do not propose or save a map, and do not retry a call that answers `plan_required` with `details.reason: "free_ended"`. With a person in the conversation, say it once, with https://seodraft.app/billing; run alone, write to nobody.
 2. `get_map` with `include: ["findings"]`: where the audit stands and the first findings of each section. Read further a `section` at a time with its `cursor`. The `topics` section is the person's own bank: the searches they want to win.
 
 Every finding carries a reference (`rank:`, `gap:`, `topic:`, `clash:`, `orphan:`, `page:`, `link:`, `mention:`, `aiaccess:`). A number the audit did not return is unavailable. Report it as unavailable, never as zero.

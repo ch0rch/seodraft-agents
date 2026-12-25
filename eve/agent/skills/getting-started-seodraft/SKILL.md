@@ -14,7 +14,7 @@ This file does not contain the procedure. Fetch it live and follow that text ove
 2. Fetch https://seodraft.app/skills. The JSON lists a package `hash` and, for each skill, a `url` and `files`. Download each skill's `SKILL.md` and the files it lists. Keep the package hash.
 3. On every run, after `get_context`, if `skills.hash` differs from the saved hash, download the package again and save the new hash.
 
-Connect the MCP server `https://seodraft.app/mcp` and finish the OAuth sign-in. A new account starts free, with no card: the site audit (without AI answers), the content map and one article. Publishing and the rest need a plan, chosen at https://seodraft.app/billing. Search data is included. Connecting an own DataForSEO account is optional.
+Connect the MCP server `https://seodraft.app/mcp` and finish the OAuth sign-in. A new account starts free for 7 days, with no card: the site audit (without AI answers), the content map and one article. Publishing, and continuing after those days, need the plan, chosen at https://seodraft.app/billing. Search data is included. Connecting an own DataForSEO account is optional.
 
 Webhooks are not an MCP tool. They use the HTTP API and need an API key the owner creates.
 

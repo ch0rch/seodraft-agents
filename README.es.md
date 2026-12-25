@@ -36,7 +36,7 @@ Este repositorio tiene solo configuración, prompts y documentación. seodraft e
 
 ## Planes
 
-Una cuenta nueva empieza gratis y sin tarjeta: la auditoría del sitio (sin respuestas de IA), el mapa de contenido y un artículo. Publicar, exportar, los webhooks, la visibilidad en IA y un segundo artículo necesitan un plan; hasta entonces responden `plan_required`. Se elige en [seodraft.app/billing](https://seodraft.app/billing); los planes y lo que incluyen están en [seodraft.app/es/pricing](https://seodraft.app/es/pricing).
+Una cuenta nueva empieza gratis durante 7 días, sin tarjeta: la auditoría del sitio (sin respuestas de IA), el mapa de contenido y un artículo. Después de esos días lo hecho se puede leer y copiar, y para seguir hace falta el plan. Durante esos días, publicar, exportar, los webhooks, la visibilidad en IA y un segundo artículo ya necesitan el plan; hasta entonces responden `plan_required`. Se elige en [seodraft.app/billing](https://seodraft.app/billing); los planes y lo que incluyen están en [seodraft.app/es/pricing](https://seodraft.app/es/pricing).
 
 ## Cómo conectarlo
 

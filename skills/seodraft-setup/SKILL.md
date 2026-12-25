@@ -1,7 +1,7 @@
 ---
 name: seodraft-setup
 description: Sets up a seodraft workspace with its owner. Interviews the person, fills the business context and markets, saves and measures the first search phrases, saves the first evidence, and runs the first site audit. Runs once, when a person asks to set seodraft up.
-version: 2.7.0
+version: 2.8.0
 ---
 
 # seodraft setup
@@ -42,6 +42,10 @@ Then call `list_workspaces`. With more than one workspace, ask which site this i
 ## 1. Read what is there
 
 Call `get_context`. Skip every question whose answer the profile already holds. `plan` or `budget` set to null means unknown: carry on.
+
+On the free start (`free` is not null), tell the person in one line, before the first question, what is free and until when: the site audit, the content map and one article, with no card, until `free.endsAt` (say the day in their language). Then order the work so the first article is written within those days: the audit and the phrases first, the map next (`seodraft-strategy`), then the article (`seodraft-write`). Say it once, plainly; do not rush the person or warn them again.
+
+When `free.ended` is true, the free start is over: what the account made stays, and the person can still see and copy it, but nothing new runs until a person activates the plan. Tell them once, in one sentence, with https://seodraft.app/billing (over MCP no answer carries that link, so it comes from here), and stop. Do not retry the calls that answer `plan_required` with `details.reason: "free_ended"`.
 
 ## 2. The interview
 
@@ -97,7 +101,7 @@ When you call `run_audit`:
 - The answer carries `estimate` and `spend`. Tell the person in one sentence who pays: `fundedBy: "platform"` means seodraft's included data (on the free start, the data it gives once, which `get_context` shows in `free.dataLeftUsd`), `"byo"` means their own DataForSEO account. Pass `maxUsd` when the person set a ceiling.
 - On the free start the audit leaves AI answers out: `get_map` lists `mentions` in `audit.notMeasured`. Say that part was not measured, never that it found nothing.
 - `policy_review_required` is a refusal and queues nothing: the policy holds paid calls of that size. Tell the person to start the audit in seodraft or to raise the spend review threshold, and carry on with the interview. Once it runs, `run_audit` answers `alreadyRunning` with the audit in progress.
-- `budget_exceeded`, `plan_required` (a domain another account already audited on a free start), `provider_unavailable` (seodraft's data cannot be read right now, for example at its 24-hour limit) or `forbidden_scope` (the key lacks `spend`): tell the person what the error says. When a finished audit of the main market serves (above), keep working from it. Otherwise go to "Without an audit".
+- `budget_exceeded`, `plan_required` (`details.reason: "domain_already_audited"`: the domain already had its free start in another account, so seodraft's data does not run for it here, while writing does; or `"free_ended"`: see step 1), `provider_unavailable` (seodraft's data cannot be read right now, for example at its 24-hour limit) or `forbidden_scope` (the key lacks `spend`): tell the person what the error says. When a finished audit of the main market serves (above), keep working from it. Otherwise go to "Without an audit".
 - `alreadyRunning: true` hands you the audit in progress. Follow that one.
 
 ## 5. While the audit runs

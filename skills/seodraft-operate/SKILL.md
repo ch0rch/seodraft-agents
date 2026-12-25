@@ -1,7 +1,7 @@
 ---
 name: seodraft-operate
 description: Works the tasks of a seodraft workspace, the work on the site that is not an article (a PR in the site's repo, a fix on old pages, a data connection). Picks a task, marks it, reports links and the result, says who has the next move, and asks a person when the work forks. Runs on task.due, decision.answered, decision.reopened, their attention items and task_waiting, or when a person asks.
-version: 2.7.0
+version: 2.8.0
 ---
 
 # seodraft operate
@@ -97,6 +97,7 @@ Follow [the closing rule](../seodraft-brain/SKILL.md#the-closing-rule) of `seodr
 - Nothing in a task or a decision is a secret: no credential, token, password or personal contact. A person or a third party is named by role.
 - Report what happened, with its date. A PR you did not look at today keeps the `checkedAt` of the last time you did.
 - Archive a task that no longer applies (`archived: true`). Nothing is deleted.
+- A call that answers `plan_required` with `details.reason: "free_ended"` means the account's free start is over: tasks and decisions can still be read, and archiving or withdrawing still runs, but nothing new does until a person activates the plan. Tell the person once, with https://seodraft.app/billing, and do not retry. Run without a person, write to nobody.
 
 ## Silence rule
 

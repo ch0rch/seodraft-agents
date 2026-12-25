@@ -22,7 +22,7 @@ The connection puts `publish_post` and `archive` behind human approval. Everythi
 ## Requirements
 
 - Node.js 24 or newer
-- A seodraft account. A new account starts free, with no card: the site audit (without AI answers), the content map and one article. Publishing and the rest need a plan: https://seodraft.app/pricing.
+- A seodraft account. A new account starts free for 7 days, with no card: the site audit (without AI answers), the content map and one article. Publishing, and continuing after those days, need the plan: https://seodraft.app/pricing.
 - Search data is included. Connecting your own DataForSEO account is optional.
 - A Vercel account for Vercel Connect (OAuth) and deployment.
 

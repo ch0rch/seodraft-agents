@@ -1,7 +1,7 @@
 ---
 name: seodraft-write
 description: Writes one article that passes seodraft's rules. Brief first, accepted evidence, the body, the rules, then publication as far as the workspace policy allows. Runs for a due slot, a fresh SERP brief, a failed rules run, or a topic a person names.
-version: 2.7.0
+version: 2.8.0
 ---
 
 # seodraft write
@@ -164,7 +164,9 @@ Advisories never block: report them. Three of them come from a classifier that r
 - `awaiting_review`: the policy held it, and a person approves it in seodraft.
 - `ready_to_export`: approved, and the workspace has no destination. The person exports it.
 
-**The free start.** On an account on the free start (`get_context` answers `free`), `publish_post` in any mode, `save_x_draft` and, over the API or CLI, `export_post` answer `plan_required` with `details.reason: "free"`, and so does a body in a second article: `free.articlePostId` names the one article the account may write, check and rewrite. Do not retry and do not write another. Tell the person in one sentence that the article passed the rules and is kept as it is, and give them https://seodraft.app/billing to activate the plan; over MCP the answer carries no link, so it comes from here. Carry on when they say it is done.
+**The free start.** On an account on the free start (`get_context` answers `free`), `publish_post` in any mode, `save_x_draft` and, over the API or CLI, `export_post` answer `plan_required` with `details.reason: "free"`, and so does a body in a second article: `free.articlePostId` names the one article the account may write, check and rewrite. That article is one topic: its target phrase and topic stay as planned, rewriting it (title included) is free, and emptying its body or deleting it does not free the place, so a save with an empty body is refused and the saved text stays. Do not retry and do not write another. Tell the person in one sentence that the article passed the rules and is kept as it is, and give them https://seodraft.app/billing to activate the plan; over MCP the answer carries no link, so it comes from here. Carry on when they say it is done.
+
+**When the free start ended.** `free.ended` true, or any call answering `plan_required` with `details.reason: "free_ended"`, means the free start's days are over: the article and everything else stay, the person can read and copy them (`get_post` returns the whole text), and writing, checking, measuring and publishing wait for the plan. Say it once, in one sentence, with https://seodraft.app/billing, and stop: no retry, no second article, no workaround.
 
 An answer of `provider_unavailable` means the destination refused the delivery: the approval stays and the feed shows `delivery_failed`, handled as above. `mode: "external"` with `url` records an article the person already published by hand. When `delivery` carries `pendingImageSlots`, name the images the person still has to upload in the CMS.
 

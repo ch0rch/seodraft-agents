@@ -1,7 +1,7 @@
 ---
 name: seodraft-report
 description: Reports on a seodraft workspace for a period. What was written, approved and published, what the paid data cost, how the map's clusters moved between audits, and what waits for a person. Runs when a person asks for a report.
-version: 2.7.0
+version: 2.8.0
 ---
 
 # seodraft report

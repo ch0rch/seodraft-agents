@@ -1,7 +1,7 @@
 ---
 name: seodraft-weekly
 description: The weekly routine of a seodraft workspace. Reads the signals, sets the week's priorities, writes what is due, publishes what the policy allows and records the week in memory. Runs on the agent's own schedule, once a week.
-version: 2.7.0
+version: 2.8.0
 ---
 
 # seodraft weekly
@@ -37,7 +37,7 @@ Every operation that is not on MCP, with its method, path and input, is listed a
 ## 1. Signals
 
 1. `get_attention`. Every item says who it waits for (`for`), the skill that answers it (`skill`) and what it needs (`payload`).
-2. `get_context` (`include: ["memory"]`): the policy, the budget, the evidence counts and `memory.strategy`, and in `memory.entries` the notes of earlier weeks, with the `id` of every item a person already heard about. `plan` or `budget` set to null means unknown: carry on.
+2. `get_context` (`include: ["memory"]`): the policy, the budget, the evidence counts and `memory.strategy`, and in `memory.entries` the notes of earlier weeks, with the `id` of every item a person already heard about. `plan` or `budget` set to null means unknown: carry on. When `free.ended` is true the free start is over and nothing new runs until a person activates the plan: stop the routine here and write to nobody. The person heard it once when it happened, and seodraft shows it on every screen; a routine that runs again does not repeat it.
 3. `get_pipeline` for the next 14 days (`from`, `to`): which days hold an article and which are free.
 4. `get_map`: the approved map and `next`, the piece the map puts next.
 5. Tasks: `get_tasks` with `waitingOn: "agent"` and `dueBefore` set to today lists the overdue ones whose next move is yours. The `task_stalled` items of `get_attention` are the tasks that wait on a person or a third party for 7 days or more, and `decision_pending` the questions still unanswered: both are for a person.

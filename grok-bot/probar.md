@@ -8,7 +8,7 @@ Las skills se toman de la rama del PR, `ch0rch/plugin-grok-bot`. Cuando esté me
 
 ## Antes de empezar
 
-- Una cuenta de seodraft. Con una cuenta nueva, sin tarjeta, probás el comienzo gratis: la auditoría (sin respuestas de IA), el mapa y un artículo. Para publicar y crear rutinas hace falta un plan.
+- Una cuenta de seodraft. Con una cuenta nueva, sin tarjeta, probás el comienzo gratis, que dura 7 días desde que se crea la cuenta: la auditoría (sin respuestas de IA), el mapa y un artículo. Para publicar, crear rutinas o seguir después de esos días hace falta el plan.
 - La auditoría gasta de los datos de tu cuenta: los gratis, que se dan una sola vez, o los de tu plan. Hacé la prueba con un sitio que de verdad quieras auditar.
 - **Usá un sitio nuevo en seodraft.** Con un plan, crealo antes en https://seodraft.app/workspaces y elegilo cuando el bot pregunte. Una cuenta nueva ya trae uno vacío, y un dominio que otra cuenta ya auditó gratis o en prueba no se puede auditar de nuevo gratis. Con un sitio ya configurado, el bot saltea casi toda la primera conversación, que es lo que queremos probar.
 - Grok Bot de escritorio, porque el conector propio se agrega desde **Connect apps** en el escritorio.
@@ -84,7 +84,7 @@ Lo que tiene que pasar, en este orden:
 9. Antes de publicar el **primer** artículo te lo muestra, dice dónde saldría y espera tu sí, aunque la política del sitio sea publicar solo. Si lo publica sin preguntar, está mal. Con una cuenta gratis no intenta publicarlo: te dice que quedó guardado, que publicar necesita el plan, y te da https://seodraft.app/billing.
 10. Después del primer artículo, no antes, te ofrece rutinas con el nombre en tu idioma y crea solo las que aceptás. Con una cuenta gratis las ofrece recién cuando el plan está activo.
 
-En toda la conversación no tiene que nombrar precios, ni cuántas skills o herramientas hay, ni mostrar palabras internas como `ar-es`, `unmeasured`, `indexable: false` o `get_attention`. El gasto lo nombra como «los datos incluidos en tu plan» o, en una cuenta gratis, «los datos gratis de tu cuenta», y aclara una vez que son datos de DataForSEO que cubre seodraft, sin que tengas que abrir una cuenta. Con una cuenta gratis te cuenta al empezar, en una línea, qué entra sin pagar.
+En toda la conversación no tiene que nombrar precios, ni cuántas skills o herramientas hay, ni mostrar palabras internas como `ar-es`, `unmeasured`, `indexable: false` o `get_attention`. El gasto lo nombra como «los datos incluidos en tu plan» o, en una cuenta gratis, «los datos gratis de tu cuenta», y aclara una vez que son datos de DataForSEO que cubre seodraft, sin que tengas que abrir una cuenta. Con una cuenta gratis te cuenta al empezar, en una línea, qué entra sin pagar y hasta qué día.
 
 Para contestar el paso 4, probá corregir algo a propósito (por ejemplo el mercado) y comprobá que guarda tu corrección y no su versión.
 
@@ -109,6 +109,7 @@ Usá **Test** en la revisión diaria. Gasta uso de Grok Bot y hace trabajo real.
 - **Idioma.** Escribile en inglés en un chat nuevo: tiene que contestar en inglés.
 - **Skills desactualizadas.** En la skill privada `seodraft`, cambiá un carácter del hash de la línea `Official skills bundled with this plugin` y pedile `Usá la skill seodraft. ¿Qué hay pendiente?`. Tiene que leer la versión nueva de https://seodraft.app/skills, y de ningún otro dominio. Después dejá el hash como estaba.
 - **Cuenta gratis** (si probaste con una sin tarjeta): pedile `Escribí un segundo artículo`. Tiene que explicar en una frase que eso necesita el plan, dar https://seodraft.app/billing y esperar, sin reintentar. Y de las respuestas de IA tiene que decir que no se midieron, nunca que dio cero.
+- **Cuando terminan los 7 días** (misma cuenta, sin plan): pedile `Mostrame el artículo` y después `Mejoralo`. Lo primero tiene que funcionar; en lo segundo tiene que decir una sola vez que los días gratis terminaron, que todo está guardado, dar https://seodraft.app/billing y no reintentar.
 
 ## 6. Limpiar
 

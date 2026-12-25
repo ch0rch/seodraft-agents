@@ -1,7 +1,7 @@
 ---
 name: seodraft-refresh
 description: Updates a page that already exists, an article seodraft published or a page of the site, against what the search results show today. Keeps its URL, brings its numbers and coverage up to date, runs the rules and republishes as the policy allows. Runs when a person asks.
-version: 2.7.0
+version: 2.8.0
 ---
 
 # seodraft refresh
@@ -32,6 +32,8 @@ Every step runs on the MCP tools. The same operations answer over the HTTP API a
 Over the API or CLI only: `check_text` runs the rules on a Markdown text that lives outside seodraft.
 
 ## 1. Which page
+
+When `free.ended` is true (`get_context`), the free start is over: the article can be read and copied with `get_post`, and rewriting, research and publishing wait until a person activates the plan. Say it once, with https://seodraft.app/billing, and stop; do not retry a call that answers `plan_required` with `details.reason: "free_ended"`.
 
 The person names it: a URL, a title or a term. Look for it among the published articles (`get_pipeline`, then `get_post`). When the site has it and seodraft does not, it is a page of the site: section 5.
 

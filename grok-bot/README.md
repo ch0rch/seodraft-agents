@@ -32,7 +32,7 @@ Only schedule triggers. Grok Bot webhook routines accept a request only with `Au
 
 ## Plans
 
-A new account starts free, with no card: the site audit (without AI answers), the content map and one article. Publishing and the rest need a plan: those calls answer `plan_required` and the bot sends the owner to https://seodraft.app/billing. Plans: https://seodraft.app/pricing.
+A new account starts free for 7 days, with no card: the site audit (without AI answers), the content map and one article. After those days its work can still be read and copied. Publishing at any time, and any work after those days, need the plan: those calls answer `plan_required` and the bot sends the owner to https://seodraft.app/billing. Plans: https://seodraft.app/pricing.
 
 ## The earlier Newsroom template
 
