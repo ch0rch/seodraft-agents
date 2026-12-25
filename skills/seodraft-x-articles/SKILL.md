@@ -1,7 +1,7 @@
 ---
 name: seodraft-x-articles
 description: After an article has passed the rules, asks the person once whether to write an X Articles version and which format to use, recommends one the post can support, writes that version, and saves it as a draft in the workspace X account. Runs only when save_x_draft is one of your tools and the workspace has X connected.
-version: 2.6.0
+version: 2.7.0
 ---
 
 # seodraft X Articles

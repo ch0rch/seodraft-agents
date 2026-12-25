@@ -1,7 +1,7 @@
 ---
 name: seodraft-operate
 description: Works the tasks of a seodraft workspace, the work on the site that is not an article (a PR in the site's repo, a fix on old pages, a data connection). Picks a task, marks it, reports links and the result, says who has the next move, and asks a person when the work forks. Runs on task.due, decision.answered, decision.reopened, their attention items and task_waiting, or when a person asks.
-version: 2.6.0
+version: 2.7.0
 ---
 
 # seodraft operate

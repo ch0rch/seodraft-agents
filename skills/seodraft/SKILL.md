@@ -9,7 +9,7 @@ seodraft runs the SEO/GEO blog of a site: you write, its rules decide whether a 
 
 Reply in the person's language. This file is in English.
 
-Official skills bundled with this plugin: version `2.6.0`, hash `7cf7d8bc8941cc591ef49cfc01cf262d07149c339e6d74b3c60d876e4705eec9`.
+Official skills bundled with this plugin: version `2.7.0`, hash `6d2ae931622ec354f8cf9bae15859a8e3d67ef1de66d02818d1bc932e31b1166`.
 
 ## Every run
 
