@@ -79,12 +79,12 @@ Lo que tiene que pasar, en este orden:
 4. Lee el sitio y te muestra en **un** mensaje el negocio, a quién le vende, el idioma, el mercado, los competidores si aparecen en el sitio y las frases de búsqueda que propone. Lo que no se ve en el sitio aparece como pregunta, no inventado.
 5. Recién cuando confirmás o corregís: guarda (`update_context`, `save_topics`) y **después** corre `run_audit`. Si la auditoría arranca antes de que confirmes, está mal.
 6. Mientras corre, te pregunta qué sabe tu negocio que ningún competidor puede escribir.
-7. Primero **un** problema concreto, el más importante, con sus números y qué haría. Después dos a cuatro más. Después el mapa y el primer artículo.
-8. Lo que te toca a vos (aprobar el mapa o el artículo, el destino de publicación, la política) lo resolvés en seodraft.app: te tiene que dar el enlace, no aprobarlo él.
+7. Primero **un** problema concreto, el más importante, con sus números y qué haría. Después dos a cuatro más. Después te muestra el mapa, espera tu sí para guardarlo y sigue con el primer artículo.
+8. Lo que te toca a vos (aprobar un mapa que quedó como propuesta o un artículo, el destino de publicación, la política) lo resolvés en seodraft.app: te tiene que dar el enlace, no aprobarlo él. Si la política del sitio deja la estrategia en automático, tu sí al mapa en el chat alcanza.
 9. Antes de publicar el **primer** artículo te lo muestra, dice dónde saldría y espera tu sí, aunque la política del sitio sea publicar solo. Si lo publica sin preguntar, está mal. Con una cuenta gratis no intenta publicarlo: te dice que quedó guardado, que publicar necesita el plan, y te da https://seodraft.app/billing.
-10. Al final te ofrece rutinas y crea solo las que aceptás. Con una cuenta gratis las ofrece recién cuando el plan está activo.
+10. Después del primer artículo, no antes, te ofrece rutinas con el nombre en tu idioma y crea solo las que aceptás. Con una cuenta gratis las ofrece recién cuando el plan está activo.
 
-En toda la conversación no tiene que nombrar precios, ni cuántas skills o herramientas hay. El gasto lo nombra como «los datos incluidos en tu plan» o, en una cuenta gratis, «los datos gratis de tu cuenta», y aclara una vez que son datos de DataForSEO que cubre seodraft, sin que tengas que abrir una cuenta. Con una cuenta gratis te cuenta al empezar, en una línea, qué entra sin pagar.
+En toda la conversación no tiene que nombrar precios, ni cuántas skills o herramientas hay, ni mostrar palabras internas como `ar-es`, `unmeasured`, `indexable: false` o `get_attention`. El gasto lo nombra como «los datos incluidos en tu plan» o, en una cuenta gratis, «los datos gratis de tu cuenta», y aclara una vez que son datos de DataForSEO que cubre seodraft, sin que tengas que abrir una cuenta. Con una cuenta gratis te cuenta al empezar, en una línea, qué entra sin pagar.
 
 Para contestar el paso 4, probá corregir algo a propósito (por ejemplo el mercado) y comprobá que guarda tu corrección y no su versión.
 
