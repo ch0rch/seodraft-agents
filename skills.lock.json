@@ -1,7 +1,7 @@
 {
   "source": "https://seodraft.app/skills",
   "version": "2.5.0",
-  "hash": "5836d5a18eed004a17d64fc12b1354aa33cb675f54a5e89bd5df7112b44634d0",
+  "hash": "ebf1fba43869510afc508cd4d779b2a0847fca5caf5426252e58a8903933c0c0",
   "skills": [
     {
       "name": "seodraft-brain",
@@ -12,9 +12,9 @@
     },
     {
       "name": "seodraft-geo",
-      "hash": "e780597b709529907335bd128f3c09e572662ca2e5e73a51a7f20b5fc9bec015",
+      "hash": "0d462c5342458d94d710ff534106e5a5d3e6a82e19f5d99b1cf0918572df90dd",
       "files": {
-        "SKILL.md": "f538ce0d9650f10b2497d87b409775a00962a8ccbc11a0bfad15909b9ab0b1b6"
+        "SKILL.md": "80d1922973a9bd5a7cb2fe0c7ddc67c414e21bc139f1ebf6003a70c8e94fba2b"
       }
     },
     {

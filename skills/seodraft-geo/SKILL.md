@@ -51,7 +51,7 @@ Every prompt is asked in one market, from that country and in that language: a r
 
 Before you save, read `list_visibility_prompts` with `includeArchived: true`; each prompt carries its `market` (null is the main one) and `measuredIn`, the market a run asks it in. Drop every candidate that asks a listed prompt's question in other words: seodraft treats the same text, case and spacing aside, as one prompt, so a reworded question becomes a second prompt that every run pays for again. To follow an archived prompt again, or to relink a followed one, save its text as listed.
 
-Save them with `save_visibility_prompts`, at most 25 per call. The account's plan limits the prompts followed across all its sites: `save_visibility_prompts` returns that number in `limit` and the account's count in `followed`, and a save past it answers `plan_required` and saves nothing. Archive the prompts the person no longer needs with `archive_visibility_prompts` to make room, or ask the account owner to move to a bigger plan.
+Save them with `save_visibility_prompts`, at most 25 per call. The account's plan limits the prompts followed across all its sites: `save_visibility_prompts` returns that number in `limit` and the account's count in `followed`, and a save past it answers `plan_required` and saves nothing. Archive the prompts the person no longer needs with `archive_visibility_prompts` to make room. On the plan sold now, each active site adds its share of that limit.
 
 ## 2. Measure
 
