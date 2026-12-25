@@ -1,7 +1,7 @@
 ---
 name: seodraft-brain
 description: Keeps the Brain of a seodraft workspace alive. Fills what a cluster lacks (linked evidence, a customer quote when the person is there), checks figures a year old, writes empty summaries, sorts entries with no area, imports the business's documents from its repo, exports the Brain as Markdown files, and holds the closing rule every skill ends with. Runs for a brain item of get_attention or when a person asks.
-version: 2.5.0
+version: 2.6.0
 ---
 
 # seodraft brain

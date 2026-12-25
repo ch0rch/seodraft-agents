@@ -77,7 +77,7 @@ Lo que tiene que pasar, en este orden:
 2. Llama a `list_workspaces`. Con varios sitios, te pregunta cuál. En **View logs**, cada llamada a seodraft lleva `workspaceId`.
 3. Te pide **solo** la URL del sitio.
 4. Lee el sitio y te muestra en **un** mensaje el negocio, a quién le vende, el idioma, el mercado, los competidores si aparecen en el sitio y las frases de búsqueda que propone. Lo que no se ve en el sitio aparece como pregunta, no inventado.
-5. Recién cuando confirmás o corregís: guarda (`update_context`, `save_topics`) y **después** corre `run_audit`. Si la auditoría arranca antes de que confirmes, está mal.
+5. Recién cuando confirmás o corregís: guarda el perfil, guarda y mide las frases (`update_context`, `save_topics` con `measure`) y **después** corre `run_audit`. Las frases vuelven con su volumen de búsqueda; de una sin dato dice que Google no da la cifra, nunca que es cero. Si la auditoría arranca antes de que confirmes, está mal.
 6. Mientras corre, te pregunta qué sabe tu negocio que ningún competidor puede escribir.
 7. Primero **un** problema concreto, el más importante, con sus números y qué haría. Después dos a cuatro más. Después te muestra el mapa, espera tu sí para guardarlo y sigue con el primer artículo.
 8. Lo que te toca a vos (aprobar un mapa que quedó como propuesta o un artículo, el destino de publicación, la política) lo resolvés en seodraft.app: te tiene que dar el enlace, no aprobarlo él. Si la política del sitio deja la estrategia en automático, tu sí al mapa en el chat alcanza.

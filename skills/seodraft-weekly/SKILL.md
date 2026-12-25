@@ -1,7 +1,7 @@
 ---
 name: seodraft-weekly
 description: The weekly routine of a seodraft workspace. Reads the signals, sets the week's priorities, writes what is due, publishes what the policy allows and records the week in memory. Runs on the agent's own schedule, once a week.
-version: 2.5.0
+version: 2.6.0
 ---
 
 # seodraft weekly

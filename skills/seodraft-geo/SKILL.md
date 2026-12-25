@@ -1,7 +1,7 @@
 ---
 name: seodraft-geo
 description: Follows whether AI answers (ChatGPT, Gemini, Google AI Overviews and AI Mode) cite the site for the prompts that matter, and turns each lost citation into content work. Runs on visibility.citation_lost, visibility.citation_gained and the citation_lost item, or when a person asks.
-version: 2.5.0
+version: 2.6.0
 ---
 
 # seodraft GEO

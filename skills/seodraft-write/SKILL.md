@@ -1,7 +1,7 @@
 ---
 name: seodraft-write
 description: Writes one article that passes seodraft's rules. Brief first, accepted evidence, the body, the rules, then publication as far as the workspace policy allows. Runs for a due slot, a fresh SERP brief, a failed rules run, or a topic a person names.
-version: 2.5.0
+version: 2.6.0
 ---
 
 # seodraft write

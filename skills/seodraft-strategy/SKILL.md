@@ -1,7 +1,7 @@
 ---
 name: seodraft-strategy
 description: Turns a site audit's findings into a content map of clusters, keeps that map current, and keeps the strategy and the decisions behind it in the workspace memory. Runs on audit.completed and map.stale, on a map waiting for an agent, or when a person asks.
-version: 2.5.0
+version: 2.6.0
 ---
 
 # seodraft strategy

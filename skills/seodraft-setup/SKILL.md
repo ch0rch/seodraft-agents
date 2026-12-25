@@ -1,12 +1,12 @@
 ---
 name: seodraft-setup
-description: Sets up a seodraft workspace with its owner. Interviews the person, fills the business context and markets, saves the first search phrases and evidence, and runs the first site audit. Runs once, when a person asks to set seodraft up.
-version: 2.5.0
+description: Sets up a seodraft workspace with its owner. Interviews the person, fills the business context and markets, saves and measures the first search phrases, saves the first evidence, and runs the first site audit. Runs once, when a person asks to set seodraft up.
+version: 2.6.0
 ---
 
 # seodraft setup
 
-You set up one workspace with the person who owns it, in their language. The result is a context the rules and the other skills can work from, a first bank of search phrases, a few pieces of first-hand evidence, and a site audit that `seodraft-strategy` turns into a content map.
+You set up one workspace with the person who owns it, in their language. The result is a context the rules and the other skills can work from, a first bank of measured search phrases, a few pieces of first-hand evidence, and a site audit that `seodraft-strategy` turns into a content map.
 
 Ask only what the steps below ask. Never invent the business. The voice, the article style and the global instructions are what the business knows, not settings: step 2 asks for the documents that hold them. Table of contents, call to action, first person and internal-link minimums are settings the person fills later, in seodraft.
 
@@ -23,7 +23,7 @@ Every step runs on the MCP tools. The same operations answer over the HTTP API a
 | Pick the workspace | `list_workspaces` |
 | What the workspace holds already | `get_context` |
 | Save profile fields, markets and evidence | `update_context` |
-| Save search phrases | `save_topics` |
+| Save and measure search phrases | `save_topics` with `measure: true` (paid) |
 | Start the site audit | `run_audit` (paid) |
 | Follow the audit | `get_job` |
 | Read the audit's findings | `get_map` with `include: ["findings"]` |
@@ -58,7 +58,7 @@ One question at a time, in the person's language. Save each answer with `update_
 
 Once the URL, the language and the answer about competitors are saved, propose 10 to 15 phrases the audience would type into Google or ChatGPT before finding this business: their problems and questions, in their words. Leave out article titles, the brand name and competitors' names.
 
-Save them with `save_topics` in **one** call. Each phrase answers its own `status`:
+Save them with `save_topics` in **one** call, with `measure: true` and no `market`. That call stores the phrases and measures them in the main market: monthly Google volume, AI volume and search intent, paid from the account's data like the audit. Measure them here, before the audit: the audit never measures the phrases, and it picks the searches it looks competitors up on by their volume. Pass `maxUsd` when the person set a ceiling. Each phrase answers its own `status`:
 
 - `saved`, `resurrected`, `updated`: stored.
 - `duplicate`: already in the bank.
@@ -66,16 +66,29 @@ Save them with `save_topics` in **one** call. Each phrase answers its own `statu
 - `collides_with_page`: reads like a page the site already has (`page`). Tell the person which phrase met which URL, and rephrase toward something that page leaves out.
 - `failed`: read `error.message` and `error.recovery`.
 
-Leave `measure` off. Measuring is paid, and the audit measures the bank anyway.
+A stored phrase also answers `measured` and its numbers in `topic`:
+
+- `measured: true`: the phrase was measured. `topic.volumeStatus` and `topic.aiVolumeStatus` say how each number came back. `observed` is a number to quote. `unavailable` means the source has no figure for that phrase, which is common for long or very specific phrases. It is not zero: tell the person, in plain words, that Google gives no monthly figure for that phrase, and never that nobody searches it.
+- `measured: false` with `error.code: "provider_unavailable"`: the data source did not answer. The phrase is stored without numbers. Tell the person it is saved but not measured yet, and carry on: `seodraft-strategy` can measure it later with `research` in `metrics` mode.
+- `measured: false` on a `duplicate` or `resurrected` phrase: it already had its numbers or keeps the ones it had. Nothing to say.
+
+When the answer carries `spend`, tell the person in one sentence who paid, the way step 4 reads it.
+
+When the whole call is refused (an error instead of `results`), nothing was stored and nothing was charged. Tell the person what the error says in one sentence, send the same phrases again in one call without `measure` so they are stored without numbers, and go on to the audit as below. The phrases are never lost. The same cause usually refuses `run_audit` too, and step 4 says what to do then. Once the cause is gone, measure the stored phrases in one `research` call in `metrics` mode: `save_topics` measures only the phrases it creates. The refusals:
+
+- `budget_exceeded`: the account's data does not cover the measurement, or `maxUsd` is below its estimate.
+- `policy_review_required`: the workspace policy keeps paid calls of that size for a person. The person can raise the spend review threshold in seodraft.
+- `forbidden_scope`: the API key lacks the `spend` scope, which `run_audit` needs too. The person can give you a key with `spend`.
+- `provider_unavailable`: seodraft's data cannot be read right now, for example at its 24-hour limit.
 
 ## 4. The site audit
 
-Once the phrases are stored, call `run_audit` for the main market. Start it after the phrases on purpose: the audit measures in that language, against those competitors and from those phrases, and each measurement runs once.
+Once the phrases are stored, call `run_audit` for the main market. Start it after the phrases on purpose: the audit reads the site in that language and against those competitors, and looks competitors up on the measured phrases with the most volume.
 
 - The answer carries `estimate` and `spend`. Tell the person in one sentence who pays: `fundedBy: "platform"` means seodraft's included data (on the free start, the data it gives once, which `get_context` shows in `free.dataLeftUsd`), `"byo"` means their own DataForSEO account. Pass `maxUsd` when the person set a ceiling.
 - On the free start the audit leaves AI answers out: `get_map` lists `mentions` in `audit.notMeasured`. Say that part was not measured, never that it found nothing.
 - `policy_review_required` is a refusal and queues nothing: the policy holds paid calls of that size. Tell the person to start the audit in seodraft or to raise the spend review threshold, and carry on with the interview. Once it runs, `run_audit` answers `alreadyRunning` with the audit in progress.
-- `budget_exceeded`, `plan_required` (a domain another account already audited on a free start) or `provider_unavailable` (seodraft's data cannot be read right now, for example at its 24-hour limit): tell the person what the error says and go to "Without an audit".
+- `budget_exceeded`, `plan_required` (a domain another account already audited on a free start), `provider_unavailable` (seodraft's data cannot be read right now, for example at its 24-hour limit) or `forbidden_scope` (the key lacks `spend`): tell the person what the error says and go to "Without an audit".
 - `alreadyRunning: true` hands you the audit in progress. Follow that one.
 
 ## 5. While the audit runs
@@ -92,7 +105,7 @@ Tell the person three to five findings that matter for what they should write, e
 
 ## 7. Checkpoint and hand-off
 
-Show the person a summary of what you saved: business, audience, language, markets, competitors, the voice, the phrases and the evidence. Save any correction they give with `update_context`.
+Show the person a summary of what you saved: business, audience, language, markets, competitors, the voice, the phrases with the volumes they came back with (say which ones are not measured yet) and the evidence. Save any correction they give with `update_context`.
 
 Then run `seodraft-strategy` to turn the findings into a content map. When the person has no time now, stop here: the `audit.completed` event and the attention feed bring the map back to you later.
 
@@ -100,5 +113,5 @@ Then run `seodraft-strategy` to turn the findings into a content map. When the p
 
 - **A new site, or few rankings.** The rankings come back nearly empty. That is an observation: report it, and let the strategy work from the phrases and the competitors' gaps.
 - **No competitors.** The audit picks them among the sites that rank for the same searches. Ask again only when the person brings it up.
-- **Without an audit.** The phrases are stored and the profile is filled. Show the same checkpoint, then plan the first article: `save_post` with `topic` and `date` for the strongest phrase, and hand over to `seodraft-write`.
+- **Without an audit.** The phrases are stored, measured when the measurement went through, and the profile is filled. Show the same checkpoint, then plan the first article: `save_post` with `topic` and `date` for the strongest phrase (by volume when measured, otherwise the one the person picks), and hand over to `seodraft-write`.
 - **Write nothing yet.** This skill ends before the first article.

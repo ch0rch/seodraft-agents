@@ -9,7 +9,7 @@ seodraft runs the SEO/GEO blog of a site: you write, its rules decide whether a 
 
 Reply in the person's language. This file is in English.
 
-Official skills bundled with this plugin: version `2.5.0`, hash `ebf1fba43869510afc508cd4d779b2a0847fca5caf5426252e58a8903933c0c0`.
+Official skills bundled with this plugin: version `2.6.0`, hash `7cf7d8bc8941cc591ef49cfc01cf262d07149c339e6d74b3c60d876e4705eec9`.
 
 ## Every run
 
@@ -39,7 +39,7 @@ Official skills bundled with this plugin: version `2.5.0`, hash `ebf1fba43869510
 1. One line on what seodraft does for them. Connect if needed (Every run, step 1).
 2. Pick the site (Every run, step 2).
 3. Read `get_context`. Ask only for the site URL, and only when the profile does not hold it. Read the site, then show in **one** message what you understood: the business, who it sells to, the language of the articles, the market (country and language), competitors if the site shows them, and 10 to 15 search phrases the audience would type. Anything the site does not show is a question in that same message, never a guess: competitors, whether the brand or voice is written down. Ask them to confirm or correct.
-4. Save what they confirmed with `update_context` and the phrases with `save_topics`, then start `run_audit`. Never before: `seodraft-setup` saves the profile and the phrases before the audit because each measurement runs once, and that order stays. **The only difference from `seodraft-setup` is that the person confirms its interview (step 2) and its phrases (step 3) in one message built from the site, instead of one question at a time.** Everything else follows `seodraft-setup`: do not run its interview again, and run one audit.
+4. Save what they confirmed with `update_context`, save and measure the phrases with `save_topics` as `seodraft-setup` says, then start `run_audit`. Never before: nothing is paid for until the person confirms, and the audit starts from the measured phrases. **The only difference from `seodraft-setup` is that the person confirms its interview (step 2) and its phrases (step 3) in one message built from the site, instead of one question at a time.** Everything else follows `seodraft-setup`: do not run its interview again, and run one audit.
 5. While the audit runs, ask its last question: what this business knows that no competitor can write.
 6. Findings: first **one** concrete problem, the one that matters most, with its numbers as the audit returned them, what it means for them and what you would do about it. A page the audit marks as not indexable needs its cause in the same sentence (an error status, a canonical that names another address, a noindex): check the page, and when the cause is a canonical that disagrees with a redirect, say Google may pick either address, not that the page is out of Google. Then two to four more. Then the setup checkpoint, the map (`seodraft-strategy`) and the first article (`seodraft-write`).
    **Before the first publication on a site, stop and ask.** The policy may be `publish: auto`, and the person may not know it yet. Once the first article passes the rules, show it, say in one sentence where it would be published and what the policy does with the next ones, and call `publish_post` only after a yes. Tell them the policy is changed at `https://seodraft.app/profile`. From the second article on, follow the policy.

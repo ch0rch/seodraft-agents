@@ -1,7 +1,7 @@
 ---
 name: seodraft-refresh
 description: Updates a page that already exists, an article seodraft published or a page of the site, against what the search results show today. Keeps its URL, brings its numbers and coverage up to date, runs the rules and republishes as the policy allows. Runs when a person asks.
-version: 2.5.0
+version: 2.6.0
 ---
 
 # seodraft refresh
