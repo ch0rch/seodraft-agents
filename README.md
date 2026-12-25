@@ -140,6 +140,12 @@ node scripts/validate.mjs             # offline checks, the same CI runs on ever
 
 The sync script needs Node 18 or newer and nothing else. It verifies each file against its ETag, each skill against its hash and the package against its hash before it writes a byte, and it only replaces `skills/seodraft-*`.
 
+## Support, privacy and terms
+
+- Support: [seodraft.app/support](https://seodraft.app/support)
+- Privacy policy, with what seodraft stores and what your agent sends it: [seodraft.app/privacy](https://seodraft.app/privacy)
+- Terms of service: [seodraft.app/terms](https://seodraft.app/terms)
+
 ## License
 
 [MIT](LICENSE). The license covers the configuration, prompts, and docs in this repository only, not the seodraft service.

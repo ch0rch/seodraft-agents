@@ -65,6 +65,12 @@ node scripts/sync-skills.mjs --check  # compara con seodraft.app/skills sin escr
 node scripts/validate.mjs             # revisión sin red, la misma que corre el CI en cada PR
 ```
 
+## Soporte, privacidad y términos
+
+- Soporte: [seodraft.app/support](https://seodraft.app/support)
+- Política de privacidad, con lo que guarda seodraft y lo que le manda tu agente: [seodraft.app/es/privacy](https://seodraft.app/es/privacy)
+- Términos del servicio: [seodraft.app/es/terms](https://seodraft.app/es/terms)
+
 ## Licencia
 
 [MIT](LICENSE). Cubre solo la configuración, los prompts y la documentación de este repositorio, no el servicio de seodraft.

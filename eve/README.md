@@ -17,12 +17,12 @@ agent/
     seodraft-content-desk/         # retired 1.x pointer; sends the agent to those skills
 ```
 
-The connection puts `publish_post` and `archive` behind human approval. Everything else on the MCP connection runs without a prompt. The workspace policy still applies: the agent publishes only as that policy allows. GEO runs, usage, and webhooks are not MCP tools; they need an API key on the HTTP API.
+The connection puts `publish_post` and `archive` behind human approval. Everything else on the MCP connection runs without a prompt. The workspace policy still applies: the agent publishes only as that policy allows. Webhooks are not an MCP tool; they need an API key on the HTTP API.
 
 ## Requirements
 
 - Node.js 24 or newer
-- A seodraft account. The 7-day trial at https://seodraft.app/billing needs a card; nothing is charged if you cancel within the trial. Plans are Emprendedor $10, Freelance $29, and Pro $79 per month, with sites, people, and data included per plan (1 site and $5 of data, 3 sites and $15, 8 sites and $40).
+- A seodraft account. A new account starts free, with no card: the site audit (without AI answers), the content map and one article. Publishing and the rest need a plan: https://seodraft.app/pricing.
 - Search data is included. Connecting your own DataForSEO account is optional.
 - A Vercel account for Vercel Connect (OAuth) and deployment.
 
