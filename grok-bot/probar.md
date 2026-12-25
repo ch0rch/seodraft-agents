@@ -84,7 +84,7 @@ Lo que tiene que pasar, en este orden:
 9. Antes de publicar el **primer** artículo te lo muestra, dice dónde saldría y espera tu sí, aunque la política del sitio sea publicar solo. Si lo publica sin preguntar, está mal. Con una cuenta gratis no intenta publicarlo: te dice que quedó guardado, que publicar necesita el plan, y te da https://seodraft.app/billing.
 10. Al final te ofrece rutinas y crea solo las que aceptás. Con una cuenta gratis las ofrece recién cuando el plan está activo.
 
-En toda la conversación no tiene que nombrar al proveedor de datos, ni precios, ni cuántas skills o herramientas hay. El gasto lo nombra como «los datos incluidos en tu plan» o, en una cuenta gratis, «los datos gratis de tu cuenta». Con una cuenta gratis te cuenta al empezar, en una línea, qué entra sin pagar.
+En toda la conversación no tiene que nombrar precios, ni cuántas skills o herramientas hay. El gasto lo nombra como «los datos incluidos en tu plan» o, en una cuenta gratis, «los datos gratis de tu cuenta», y aclara una vez que son datos de DataForSEO que cubre seodraft, sin que tengas que abrir una cuenta. Con una cuenta gratis te cuenta al empezar, en una línea, qué entra sin pagar.
 
 Para contestar el paso 4, probá corregir algo a propósito (por ejemplo el mercado) y comprobá que guarda tu corrección y no su versión.
 

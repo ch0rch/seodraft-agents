@@ -14,8 +14,7 @@
  *   every `seodraft-*` skill named in backticks is bundled
  * - the official copies match skills.lock.json, file by file, skill by skill
  *   and as a package, and the entry skill names the same version and hash
- * - the files this repo writes name no data provider, no prices and no
- *   skill or tool counts
+ * - the files this repo writes quote no prices and no skill or tool counts
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -279,7 +278,6 @@ const own = [
   ...walk("rules"),
 ].filter((f) => exists(f));
 const banned = [
-  [/dataforseo/i, "names the data provider"],
   [/(?:US)?\$\s?\d/, "quotes a price"],
   [/\b\d+\s+(?:official\s+)?(?:skills|tools|herramientas)\b|\b\d+\s+skills\s+oficiales\b/i, "counts skills or tools"],
 ];

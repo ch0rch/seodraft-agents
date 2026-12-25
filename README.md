@@ -8,7 +8,7 @@ The seodraft plugin for Grok Bot and Cursor, plus agent templates that connect t
 
 [seodraft](https://seodraft.app) is an SEO/GEO agent delivered as a remote MCP server at `https://seodraft.app/mcp`. You connect it to the AI you already use (Grok Bot, Claude, ChatGPT, Cursor, or any MCP client) and it runs a full blog workflow:
 
-- **A site audit** that shows what the site ranks for, what it misses and what competitors cover, measured with search data seodraft includes.
+- **A site audit** that shows what the site ranks for, what it misses and what competitors cover, measured with DataForSEO search data that seodraft includes: you need no DataForSEO account.
 - **A content map** of clusters, each drawn from what the audit found.
 - **SERP briefs** that summarize intent and what the current top results cover before anything gets written. See [content briefs](https://seodraft.app/features/content-brief).
 - **Drafts from evidence you supply.** The agent cites facts you accepted, or the draft doesn't pass. See [E-E-A-T evidence](https://seodraft.app/features/eeat-evidence).
