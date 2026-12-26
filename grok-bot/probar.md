@@ -4,7 +4,7 @@ Esta guía arma en tu propia cuenta lo mismo que trae el plugin: el servidor MCP
 
 Lo marcado **(no comprobado)** no está en la documentación de Grok Bot o no se probó todavía. Si algo se comporta distinto, anotalo: es justo lo que esta prueba tiene que encontrar.
 
-Las skills se toman de la rama del PR, `ch0rch/plugin-grok-bot`. Cuando esté mergeado, cambiá la rama por `main` en los mensajes.
+Las skills se toman de la rama `main` de este repo.
 
 ## Antes de empezar
 
@@ -39,7 +39,7 @@ Pegá este mensaje en el bot de prueba:
 ```text
 Quiero instalar como skills privadas las skills de este repo, sin cambiar una letra.
 
-1. Bajá el repo con: git clone --depth 1 --branch ch0rch/plugin-grok-bot https://github.com/ch0rch/seodraft-agents /workspace/seodraft-agents
+1. Bajá el repo con: git clone --depth 1 --branch main https://github.com/ch0rch/seodraft-agents /workspace/seodraft-agents
 2. Por cada carpeta dentro de /workspace/seodraft-agents/skills/ guardá una skill privada con el nombre exacto de la carpeta. Su descripción es el campo description del frontmatter de su SKILL.md y sus instrucciones son el contenido completo de ese SKILL.md, tal cual.
 3. Si la carpeta tiene más archivos además de SKILL.md, agregalos a esa skill con el mismo nombre de archivo. Si no se puede, decime qué archivos quedaron afuera.
 4. No resumas, no traduzcas ni corrijas nada: el texto es de seodraft y tiene que quedar idéntico.
