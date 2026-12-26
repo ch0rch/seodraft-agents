@@ -1,0 +1,83 @@
+{
+  "source": "https://seodraft.app/skills",
+  "version": "2.8.0",
+  "hash": "593957c2682a1b582ea977d27bd3ae85814a3bcd07bfa299f552b47777bb112e",
+  "skills": [
+    {
+      "name": "seodraft-brain",
+      "hash": "814786513cd3c7b37e927f1b4c1fab5ff2977e874d1d484dc77bec5c461221c1",
+      "files": {
+        "SKILL.md": "64635aa5874519e0cb033a07b1b79e9d38729422430303bb09eccd8344c95914"
+      }
+    },
+    {
+      "name": "seodraft-geo",
+      "hash": "170082c25185ffecc39368f65be220c852885d9168cbe37659608af7a3463146",
+      "files": {
+        "SKILL.md": "ba08340304b0d59a6eab27fd96492fc4c76b86c98198ecbf25ebf7651856a958"
+      }
+    },
+    {
+      "name": "seodraft-operate",
+      "hash": "a5312fcc7dc208d7ac334c3132d0a883a2a5385c87ef08ee630101513ad34dea",
+      "files": {
+        "SKILL.md": "c678d6bffa7aa787e2c3bbe67cd90d18a315e0081d8a304f89e3ec15452928c3",
+        "areas.md": "9ec7da99535a2366f9f897fcfd906569c7c025a34205f5da611ec827d8fc322d"
+      }
+    },
+    {
+      "name": "seodraft-refresh",
+      "hash": "032deb8b174f384309b7fd3eee3d523a69e189afa681fa73f86171fda62228aa",
+      "files": {
+        "SKILL.md": "55c8ce5ffa45695fd5afe32e261f1ff0d3dc507e02b16032c393e189a1f42118"
+      }
+    },
+    {
+      "name": "seodraft-report",
+      "hash": "c16d7e5b41cf48ef406a0e6c6178353ad0b4e565e9c74e75d29b00145c4cee90",
+      "files": {
+        "SKILL.md": "65c6b24ec0ed748ebaffeae3f40b51130a1c2a5d9cd014c3cb929e9f8fdaaaec"
+      }
+    },
+    {
+      "name": "seodraft-setup",
+      "hash": "3ba2b971ffd98b37e769f62c7d7789205c7aba4d32deae4cea4a1679a648e300",
+      "files": {
+        "SKILL.md": "6713e5e9155f484639a36a132c7d9e2b5ead1344b7ee175bcd8b1211fa070502"
+      }
+    },
+    {
+      "name": "seodraft-strategy",
+      "hash": "f2361527ac95dab3f375d1c4eaadc2b3681871e7d608741a2a9a772849c3f72a",
+      "files": {
+        "SKILL.md": "92235dd6a8d718f268564a03136fd6c4d3ce225fa3930990a49650a1202e22c2"
+      }
+    },
+    {
+      "name": "seodraft-weekly",
+      "hash": "d834f6670cd5ce6aafe5c3308e083e628af594e88c6743f048eaa9c5bc7de2f0",
+      "files": {
+        "SKILL.md": "3ba63a6622dfe5ba08218eb90d30eea583ca5de9452e130111f13a5a37808755"
+      }
+    },
+    {
+      "name": "seodraft-write",
+      "hash": "b182d13f0a90adf4c1c5bf03d61f4633f56cb5fcec609a19f91695a9729c6d00",
+      "files": {
+        "SKILL.md": "5b4a064d307c21aae0abb96848edb96434d4af90cb9cca937d045047be9d5339",
+        "standard.md": "b845e2f605966d2acc3aa2366a7c2ba6de24796144a99324482811be80da68e4",
+        "templates.md": "f528814bedbc7b97a7f982f69bc2aee0402ca7bf2a29e5ca94140ca2725e9b85"
+      }
+    },
+    {
+      "name": "seodraft-x-articles",
+      "hash": "1af044b3a01df4a852a47afb216f912c5033c3c9b98ea29366ffa5b2dcafa788",
+      "files": {
+        "SKILL.md": "6e789be842bb706997c3bb067b2af61081bd51fe02dbcf6838efa9c49cd6ab36",
+        "formats.md": "54147df4f7a2db62adaa7d7b42d848d13fa6a0fdfc72732b737245115215b094",
+        "spike-payload.md": "93d6dd75632b89ac9b8746f5d35e20ee1b128a85dd876e7c3dca23c7d06bc57c",
+        "x-articles.md": "78a495bbd2ffcecc6621a2803c6a44b363ff058a5d2c23cd38f7459fbb49a764"
+      }
+    }
+  ]
+}

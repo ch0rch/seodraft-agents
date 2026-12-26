@@ -31,10 +31,10 @@ const APPROVAL_REQUIRED_TOOLS = ["publish_post", "archive"];
 export default defineMcpClientConnection({
   url: "https://seodraft.app/mcp",
   description:
-    "seodraft SEO desk: 15 MCP tools for workspaces, context, attention, the pipeline, " +
+    "seodraft SEO desk: MCP tools for workspaces, context, attention, the pipeline, " +
     "posts, audits, the content map, research, and topics. publish_post and archive " +
-    "pause for approval here; the workspace policy also applies. GEO runs, usage, and " +
-    "webhooks are HTTP API calls and are not on this connection.",
+    "pause for approval here; the workspace policy also applies. Webhooks are " +
+    "set on the HTTP API and are not on this connection.",
   auth: connect(seodraftConnector),
   approval: ({ toolName }) =>
     APPROVAL_REQUIRED_TOOLS.some((tool) => toolName.includes(tool))

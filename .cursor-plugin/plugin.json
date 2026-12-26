@@ -1,14 +1,17 @@
 {
   "name": "seodraft",
   "displayName": "seodraft",
-  "version": "1.0.0",
-  "description": "Connect Cursor to seodraft, the SEO agent that writes without AI slop. Adds the MCP server, a getting-started skill that points at the official skills on seodraft.app/skills, and an editorial rule.",
+  "version": "2.0.0",
+  "description": "Run the SEO/GEO blog of your site from chat with seodraft: site audit, content map, articles that pass seodraft's rules, and publication as your workspace policy allows. Adds the seodraft MCP server (sign in with your seodraft account), the official seodraft skills and an entry skill that leads the first conversation.",
   "author": {
     "name": "Chorch"
   },
   "homepage": "https://seodraft.app",
   "repository": "https://github.com/ch0rch/seodraft-agents",
   "license": "MIT",
-  "keywords": ["seo", "content-marketing", "blog", "mcp", "keyword-research", "serp", "ai-writing"],
-  "logo": "assets/logo.png"
+  "keywords": ["seodraft", "seo", "geo", "content-marketing", "blog", "mcp", "keyword-research", "serp", "ai-writing"],
+  "logo": "assets/logo.png",
+  "skills": "./skills/",
+  "rules": "./rules/",
+  "mcpServers": "./mcp.json"
 }
