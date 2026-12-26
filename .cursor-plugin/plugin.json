@@ -2,7 +2,7 @@
   "name": "seodraft",
   "displayName": "seodraft",
   "version": "2.0.0",
-  "description": "Run the SEO/GEO blog of your site from chat with seodraft: site audit, content map, articles that pass seodraft's rules, and publication as your workspace policy allows. Adds the seodraft MCP server (sign in with your seodraft account), the official seodraft skills and an entry skill that leads the first conversation.",
+  "description": "Run the SEO/GEO blog of your site from chat with seodraft: site audit, content map, articles that pass seodraft's rules, and publication as your workspace policy allows. Adds the seodraft MCP server (sign in with your seodraft account), the official seodraft skills and an entry skill that leads the first conversation. The plugin is free and open source; seodraft is a hosted service with a free trial and a paid plan. A new account is free for 7 days, with no card: one site audit, a content map and one article. Publishing, and continuing after those days, need the paid plan: USD 10 per month per site, bought on seodraft.app.",
   "author": {
     "name": "Chorch"
   },

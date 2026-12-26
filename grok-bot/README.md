@@ -23,7 +23,7 @@ Grok Bot does not show an MCP server's resources to the model, so the official s
 Offered at the end of the first conversation, each one opt-in, in the owner's timezone:
 
 - **Weekly desk.** Monday 9:00. Runs `seodraft-weekly`.
-- **Daily check.** Weekdays 8:30. Reads what waits in seodraft and acts on the items for the agent.
+- **Daily check.** Weekdays 9:00, also during the free days. Moves the next free step, or acts on what waits for the agent.
 - **Monthly report.** Day 1 at 9:00. Runs `seodraft-report`.
 
 Each routine's instruction names its workspace. A run that finds nothing for the agent sends nothing.
