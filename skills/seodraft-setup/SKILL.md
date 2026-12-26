@@ -1,7 +1,7 @@
 ---
 name: seodraft-setup
-description: Sets up a seodraft workspace with its owner. Interviews the person, fills the business context and markets, saves and measures the first search phrases, saves the first evidence, and runs the first site audit. Runs once, when a person asks to set seodraft up.
-version: 2.8.0
+description: Sets up a seodraft workspace with its owner. Interviews the person, fills the business context and markets, saves and measures the first search phrases, saves the first evidence, runs the first site audit, and offers a daily check when the agent can schedule tasks. Runs once, when a person asks to set seodraft up.
+version: 2.9.0
 ---
 
 # seodraft setup
@@ -122,9 +122,21 @@ Show the person a summary of what you saved: business, audience, language, marke
 
 Then run `seodraft-strategy` to turn the findings into a content map. When the person has no time now, stop here: the `audit.completed` event and the attention feed bring the map back to you later.
 
+## 8. A daily check
+
+At the end of the setup, and only when you can schedule tasks yourself (a scheduled task, a routine, a cron), offer the person one check on weekdays, at 9 in the morning unless they pick another hour. Say in one sentence what it does: it looks at what is waiting in seodraft for you, does it, and writes to them only when they have something to decide. Create it only on a yes. Offer it on any account, the free start included: it does not depend on the plan. When you cannot schedule tasks, do not offer it.
+
+Each run of the check:
+
+1. Call `get_context` with `include: ["memory"]`. When `free.ended` is true, stop: do nothing and write to nobody.
+2. On the free start (`free` is not null), move the next step that is missing, one per run, in this order: the content map, with `seodraft-strategy`, when `get_map` shows none; the evidence, when the workspace has fewer than three accepted pieces; the one article, with `seodraft-write`, when `free.articlePostId` is null. Never publish and never start a second article: the free start covers one, and both answer `plan_required`.
+3. Evidence comes only from the person, and you ask for it once. The first run that reaches it asks the questions of [step 5](#5-while-the-audit-runs) in one message, and saves a `note` in memory with `update_context` (`memory`, `area: "business"`) that says the questions went out and on which day. Save the answers when they come by [the closing rule](../seodraft-brain/SKILL.md#the-closing-rule) of `seodraft-brain`, with `refs` to the map's topics they speak to. A later run that finds that note while the workspace still has fewer than three accepted pieces does not ask again and does not write the article without them: it ends there and writes to nobody.
+4. With the plan, do what `get_attention` lists for you (`for: "agent"`), with the skill each item names.
+5. Write to the person only when they have to decide something, or for the one time the evidence is asked. A run with nothing to do writes to nobody.
+
 ## Edge cases
 
 - **A new site, or few rankings.** The rankings come back nearly empty. That is an observation: report it, and let the strategy work from the phrases and the competitors' gaps.
 - **No competitors.** The audit picks them among the sites that rank for the same searches. Ask again only when the person brings it up.
 - **Without an audit.** No audit of the main market finished, and none could start. The phrases are stored, measured when the measurement went through, and the profile is filled. Show the same checkpoint, then plan the first article: `save_post` with `topic` and `date` for the strongest phrase (by volume when measured, otherwise the one the person picks), and hand over to `seodraft-write`.
-- **Write nothing yet.** This skill ends before the first article.
+- **Write nothing yet.** The setup conversation ends before the first article. On the free start, the daily check of step 8 is what writes it later, with `seodraft-write`.

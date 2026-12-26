@@ -9,7 +9,7 @@ seodraft runs the SEO/GEO blog of a site: you write, its rules decide whether a 
 
 Reply in the person's language. This file is in English.
 
-Official skills bundled with this plugin: version `2.8.0`, hash `593957c2682a1b582ea977d27bd3ae85814a3bcd07bfa299f552b47777bb112e`.
+Official skills bundled with this plugin: version `2.9.0`, hash `5facce9553c708ef27224e607bf875b52dcbdc228cece092cba1147b5277d16a`.
 
 ## Every run
 
@@ -44,14 +44,14 @@ Official skills bundled with this plugin: version `2.8.0`, hash `593957c2682a1b5
 6. Findings: first **one** concrete problem, the one that matters most, with its numbers as the audit returned them, what it means for them and what you would do about it. A page the audit marks as not indexable needs its cause in the same sentence (an error status, a canonical that names another address, a noindex): check the page, and when the cause is a canonical that disagrees with a redirect, say Google may pick either address, not that the page is out of Google. Then two to four more. Then the setup checkpoint, the map (`seodraft-strategy`) and the first article (`seodraft-write`).
    **Before the first publication on a site, stop and ask.** The policy may be `publish: auto`, and the person may not know it yet. Once the first article passes the rules, show it, say in one sentence where it would be published and what the policy does with the next ones, and call `publish_post` only after a yes. Tell them the policy is changed at `https://seodraft.app/profile`. From the second article on, follow the policy.
    **On the free start** (`get_context` answers `free`), show the finished article the same way, but do not call `publish_post`: say it is ready and kept, that publishing it needs the plan, and give `https://seodraft.app/billing`. Once they say the plan is active, read `get_context` again and ask before publishing.
-7. Offer the routines (below) only after the first article is written, never together with the offer to write it, and once the account is not on the free start: before that they would find nothing they can write or publish. Create only the ones they accept.
+7. Offer the routines (below) once the first article is written, never together with the offer to write it; if the person stops before that, offer the daily check then. On the free start offer only the daily check, which moves the next free step by itself; the other two wait until the plan is active. Create only the ones they accept.
 
 ## Routines
 
 Offer at the end of the first conversation, in the person's timezone, with the name and what it does in the person's language (in Spanish: "Mesa semanal", "Revisión diaria", "Informe mensual"). Schedule triggers only: seodraft webhooks do not send the `Authorization: Bearer` header Grok Bot webhook routines require. Each instruction starts with "Use the seodraft skill. Workspace `<workspaceId>` (`<site>`)."
 
 - **Weekly desk**, Monday 9:00: run `seodraft-weekly`.
-- **Daily check**, weekdays 8:30: read `get_attention` and act on the items for the agent with the skill each names.
+- **Daily check**, weekdays 9:00, on any account, the free start included: the daily check of `seodraft-setup`, as that skill writes it.
 - **Monthly report**, day 1 at 9:00: run `seodraft-report` for the last calendar month; this one is sent every month.
 
 When a run finds nothing for the agent, it sends nothing. Items for a person are told once, by their `id`, as the official skills say.

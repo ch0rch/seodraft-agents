@@ -38,7 +38,7 @@ This repository contains only configuration, prompts, and docs. seodraft itself 
 
 ## Plans
 
-A new account starts free for 7 days, with no card: the site audit (without AI answers), the content map and one article. After those days its work stays there to read and copy, and continuing needs the plan. During them, publishing, exporting, webhooks, AI visibility and a second article already need the plan; until then they answer `plan_required`. Choose one at [seodraft.app/billing](https://seodraft.app/billing); plans and what they include are at [seodraft.app/pricing](https://seodraft.app/pricing).
+A new account starts free for 7 days, with no card: the site audit (without AI answers), the content map and one article. After those days its work stays there to read and copy, and continuing needs the plan. During them, publishing, exporting, webhooks, AI visibility and a second article already need the plan; until then they answer `plan_required`. The plan costs USD 10 per month per site, bought on seodraft.app and not through any marketplace; the plugin itself is free and open source. Choose it at [seodraft.app/billing](https://seodraft.app/billing); what it includes is at [seodraft.app/pricing](https://seodraft.app/pricing).
 
 ## Connect seodraft
 
